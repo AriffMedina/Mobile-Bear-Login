@@ -1,0 +1,379 @@
+<Rive version="1" kind="fragment">
+<Artboard width="1024" height="1024" name="Snake" id="1:1" defaultStateMachineId="2:1">
+<Node name="Head" id="1:10" x="512" y="480">
+<Node name="Head geometry" x="-512" y="-480">
+<Node opacity="0" name="Tongue" id="1:18">
+<Shape x="512" y="506.5" name="path"><PointsPath name="Path"><StraightVertex x="0" y="-9.5" /><StraightVertex x="0" y="9.5" /></PointsPath><Stroke thickness="2" cap="round" name="Stroke"><SolidColor colorValue="FFB64E4C" name="Color" /></Stroke></Shape>
+
+<Shape x="512" y="511.5" name="path"><PointsPath isClosed="true" name="Path"><CubicDetachedVertex x="-18" y="-20.5" outRotation="1.66146" outDistance="22.0907" /><CubicDetachedVertex x="0" y="20.5" inRotation="-2.84309" inDistance="13.6015" outRotation="-0.298499" outDistance="13.6015" /><CubicDetachedVertex x="18" y="-20.5" inRotation="1.48014" inDistance="22.0907" /></PointsPath><Fill name="Fill"><SolidColor colorValue="FFE98175" name="Color" /></Fill></Shape>
+</Node>
+
+<Node name="Mouth">
+<Shape x="512" y="487.25" opacity="0" name="SadMouth" id="1:17"><PointsPath name="Path"><CubicDetachedVertex x="-63" y="6.75" outRotation="-0.555494" outDistance="34.1321" /><CubicDetachedVertex x="63" y="6.75" inRotation="-2.5861" inDistance="34.1321" /></PointsPath><Stroke thickness="3.5" cap="round" name="Stroke"><SolidColor colorValue="FF804B36" name="Color" /></Stroke></Shape>
+
+<Shape x="512" y="491.625" opacity="0" name="SmileMouth" id="1:16"><PointsPath name="Path"><CubicDetachedVertex x="-80" y="-11.625" outRotation="0.684295" outDistance="49.0408" /><CubicDetachedVertex x="80" y="-11.625" inRotation="2.4573" inDistance="49.0408" /></PointsPath><Stroke thickness="3.5" cap="round" name="Stroke"><SolidColor colorValue="FF804B36" name="Color" /></Stroke></Shape>
+
+<Shape x="512" y="485.143" name="NeutralMouth" id="1:15"><PointsPath name="Path"><CubicDetachedVertex x="-80" y="-0.142578" outRotation="0.551655" outDistance="30.5287" /><CubicDetachedVertex x="0" y="-5.14258" inRotation="-3.05845" inDistance="36.1248" outRotation="-0.0831412" outDistance="36.1248" /><CubicDetachedVertex x="80" y="-0.142578" inRotation="2.58994" inDistance="30.5287" /></PointsPath><Stroke thickness="3.5" cap="round" name="Stroke"><SolidColor colorValue="FF804B36" name="Color" /></Stroke></Shape>
+</Node>
+
+<Node name="Nostrils">
+<Shape x="543" y="446" name="ellipse"><Ellipse originX="0.5" originY="0.5" width="11" height="12" name="Path" /><Fill name="Fill"><SolidColor colorValue="FF211A18" name="Color" /></Fill></Shape>
+
+<Shape x="481" y="446" name="ellipse"><Ellipse originX="0.5" originY="0.5" width="11" height="12" name="Path" /><Fill name="Fill"><SolidColor colorValue="FF211A18" name="Color" /></Fill></Shape>
+</Node>
+
+<Node name="Eyelids">
+<Node opacity="0" name="AngryEyes" id="1:14">
+<Shape x="512" y="387.5" name="path"><PointsPath name="Path"><StraightVertex x="-154" y="-12.5" /><StraightVertex x="-94" y="12.5" /></PointsPath><PointsPath name="Path"><StraightVertex x="154" y="-12.5" /><StraightVertex x="94" y="12.5" /></PointsPath><Stroke thickness="10" cap="round" name="Stroke"><SolidColor colorValue="FF2B2424" name="Color" /></Stroke></Shape>
+
+<Shape x="635" y="372" name="path"><PointsPath isClosed="true" name="Path"><StraightVertex x="41" y="-7" /><StraightVertex x="-37" y="27" /><StraightVertex x="-41" y="-16" /><StraightVertex x="38" y="-27" /></PointsPath><Fill name="Fill"><RadialGradient startX="0" startY="-18.36" endX="67.24" endY="-18.36" name="Gradient"><GradientStop colorValue="FF79534A" position="0" /><GradientStop colorValue="FF5D3E35" position="0.42" /><GradientStop colorValue="FF3B2C29" position="0.78" /><GradientStop colorValue="FF7E4E32" position="1" /></RadialGradient></Fill></Shape>
+
+<Shape x="389" y="372" name="path"><PointsPath isClosed="true" name="Path"><StraightVertex x="-41" y="-7" /><StraightVertex x="37" y="27" /><StraightVertex x="41" y="-16" /><StraightVertex x="-38" y="-27" /></PointsPath><Fill name="Fill"><RadialGradient startX="0" startY="-18.36" endX="67.24" endY="-18.36" name="Gradient"><GradientStop colorValue="FF79534A" position="0" /><GradientStop colorValue="FF5D3E35" position="0.42" /><GradientStop colorValue="FF3B2C29" position="0.78" /><GradientStop colorValue="FF7E4E32" position="1" /></RadialGradient></Fill></Shape>
+</Node>
+
+<Node opacity="0" name="ClosedEyes" id="1:13">
+<Shape x="636" y="406.625" name="path"><PointsPath name="Path"><CubicDetachedVertex x="-28" y="-5.625" outRotation="0.819867" outDistance="20.5183" /><CubicDetachedVertex x="28" y="-5.625" inRotation="2.24554" inDistance="19.2094" /></PointsPath><Stroke thickness="12" cap="round" name="Stroke"><SolidColor colorValue="FF08090C" name="Color" /></Stroke></Shape>
+
+<Shape x="388" y="406.625" name="path"><PointsPath name="Path"><CubicDetachedVertex x="-28" y="-5.625" outRotation="0.896055" outDistance="19.2094" /><CubicDetachedVertex x="28" y="-5.625" inRotation="2.32173" inDistance="20.5183" /></PointsPath><Stroke thickness="12" cap="round" name="Stroke"><SolidColor colorValue="FF08090C" name="Color" /></Stroke></Shape>
+</Node>
+</Node>
+
+<Node name="Eyes" id="1:12">
+<Shape x="636" y="405" name="RightEye"><Ellipse originX="0.5" originY="0.5" width="58" height="64" name="Path" /><Fill name="Fill"><SolidColor colorValue="FF08090C" name="Color" /></Fill></Shape>
+
+<Shape x="388" y="405" name="LeftEye"><Ellipse originX="0.5" originY="0.5" width="58" height="64" name="Path" /><Fill name="Fill"><SolidColor colorValue="FF08090C" name="Color" /></Fill></Shape>
+</Node>
+
+<Shape x="512" y="484.796" name="Muzzle"><PointsPath isClosed="true" name="Path"><CubicDetachedVertex x="0" y="-37.7958" inRotation="-0.628796" inDistance="27.2029" outRotation="-2.5128" outDistance="27.2029" /><CubicDetachedVertex x="-61" y="-39.7958" inRotation="-0.486899" inDistance="19.2354" outRotation="-3.04664" outDistance="21.095" /><CubicDetachedVertex x="-118" y="-32.7958" inRotation="-0.614663" inDistance="20.8087" outRotation="2.53379" outDistance="28.0179" /><CubicDetachedVertex x="-112" y="15.2042" inRotation="-2.56729" inDistance="20.2485" outRotation="0.631079" outDistance="32.2025" /><CubicMirroredVertex x="0" y="48.2042" rotation="0" distance="44" /><CubicDetachedVertex x="112" y="15.2042" inRotation="2.51051" inDistance="32.2025" outRotation="-0.574305" outDistance="20.2485" /><CubicDetachedVertex x="118" y="-32.7958" inRotation="0.607802" inDistance="28.0179" outRotation="-2.52693" outDistance="20.8087" /><CubicDetachedVertex x="61" y="-39.7958" inRotation="-0.0949517" inDistance="21.095" outRotation="-2.65469" outDistance="19.2354" /></PointsPath><Fill name="Fill"><LinearGradient startX="-130.721" startY="-48.2041" endX="-130.721" endY="48.2042" name="Gradient"><GradientStop colorValue="FFF5BC78" position="0" /><GradientStop colorValue="FFFFDCAC" position="0.4" /><GradientStop colorValue="FFDCAF8C" position="1" /></LinearGradient></Fill></Shape>
+
+<Shape x="639" y="475.501" name="CheekRight"><PointsPath isClosed="true" name="Path"><CubicDetachedVertex x="86" y="-39.5007" inRotation="1.15257" inDistance="9.84886" outRotation="-2.09559" outDistance="21.9545" /><CubicDetachedVertex x="37" y="-43.5007" inRotation="-1.02225" inDistance="21.095" outRotation="2.09559" outDistance="21.9545" /><CubicDetachedVertex x="-14" y="-31.5007" inRotation="0.463648" inDistance="17.8885" outRotation="-2.70497" outDistance="16.5529" /><CubicDetachedVertex x="-44" y="-10.5007" inRotation="-1.5708" inDistance="17" outRotation="1.53082" outDistance="25.02" /><CubicDetachedVertex x="-89" y="55.4993" inRotation="-0.674741" inDistance="32.0156" outRotation="-0.030918" outDistance="97.0464" /><CubicDetachedVertex x="86" y="-9.50067" inRotation="2.04581" inDistance="39.3573" outRotation="-1.15257" outDistance="9.84886" /></PointsPath><Fill name="Fill"><LinearGradient startX="-89" startY="-55.4993" endX="-89" endY="55.4993" name="Gradient"><GradientStop colorValue="FFFFCC84" position="0" /><GradientStop colorValue="FFF6AD59" position="0.28" /><GradientStop colorValue="FFDA8840" position="0.72" /><GradientStop colorValue="FFB76A33" position="1" /></LinearGradient></Fill></Shape>
+
+<Shape x="385" y="475.501" name="CheekLeft"><PointsPath isClosed="true" name="Path"><CubicDetachedVertex x="-86" y="-39.5007" inRotation="1.98902" inDistance="9.84886" outRotation="-1.046" outDistance="21.9545" /><CubicDetachedVertex x="-37" y="-43.5007" inRotation="-2.11935" inDistance="21.095" outRotation="1.046" outDistance="21.9545" /><CubicDetachedVertex x="14" y="-31.5007" inRotation="2.67795" inDistance="17.8885" outRotation="-0.436627" outDistance="16.5529" /><CubicDetachedVertex x="44" y="-10.5007" inRotation="-1.5708" inDistance="17" outRotation="1.61077" outDistance="25.02" /><CubicDetachedVertex x="89" y="55.4993" inRotation="-2.46685" inDistance="32.0156" outRotation="-3.11067" outDistance="97.0464" /><CubicDetachedVertex x="-86" y="-9.50067" inRotation="1.09579" inDistance="39.3573" outRotation="-1.98902" outDistance="9.84886" /></PointsPath><Fill name="Fill"><LinearGradient startX="-89" startY="-55.4993" endX="-89" endY="55.4993" name="Gradient"><GradientStop colorValue="FFFFCC84" position="0" /><GradientStop colorValue="FFF6AD59" position="0.28" /><GradientStop colorValue="FFDA8840" position="0.72" /><GradientStop colorValue="FFB76A33" position="1" /></LinearGradient></Fill></Shape>
+
+<Shape x="707.787" y="367.383" name="TempleRight"><PointsPath isClosed="true" name="Path"><CubicDetachedVertex x="6.21301" y="-35.3828" inRotation="1.08828" inDistance="23.7065" outRotation="-2.19959" outDistance="13.6015" /><CubicDetachedVertex x="-20.787" y="-33.3828" inRotation="-1.22777" inDistance="14.8661" outRotation="1.93478" outDistance="22.4722" /><CubicDetachedVertex x="-10.787" y="18.6172" inRotation="-1.3734" inDistance="20.3961" outRotation="1.74547" outDistance="17.2627" /><CubicDetachedVertex x="22.213" y="42.6172" inRotation="2.87065" inDistance="18.6815" outRotation="-1.48406" outDistance="23.0868" /></PointsPath><Fill name="Fill"><LinearGradient startX="-22.5534" startY="-43.7616" endX="-22.5534" endY="43.7616" name="Gradient"><GradientStop colorValue="FFFFCC84" position="0" /><GradientStop colorValue="FFF6AD59" position="0.28" /><GradientStop colorValue="FFDA8840" position="0.72" /><GradientStop colorValue="FFB76A33" position="1" /></LinearGradient></Fill></Shape>
+
+<Shape x="316.213" y="367.383" name="TempleLeft"><PointsPath isClosed="true" name="Path"><CubicDetachedVertex x="-6.21289" y="-35.3828" inRotation="2.05331" inDistance="23.7065" outRotation="-0.942" outDistance="13.6015" /><CubicDetachedVertex x="20.7871" y="-33.3828" inRotation="-1.91382" inDistance="14.8661" outRotation="1.20682" outDistance="22.4722" /><CubicDetachedVertex x="10.7871" y="18.6172" inRotation="-1.76819" inDistance="20.3961" outRotation="1.39612" outDistance="17.2627" /><CubicDetachedVertex x="-22.2129" y="42.6172" inRotation="0.270947" inDistance="18.6815" outRotation="-1.65753" outDistance="23.0868" /></PointsPath><Fill name="Fill"><LinearGradient startX="-22.5534" startY="-43.7616" endX="-22.5534" endY="43.7616" name="Gradient"><GradientStop colorValue="FFFFCC84" position="0" /><GradientStop colorValue="FFF6AD59" position="0.28" /><GradientStop colorValue="FFDA8840" position="0.72" /><GradientStop colorValue="FFB76A33" position="1" /></LinearGradient></Fill></Shape>
+
+<Shape x="625.183" y="267.803" name="CrownPatchRight"><PointsPath isClosed="true" name="Path"><CubicDetachedVertex x="44.8168" y="16.1973" inRotation="2.09887" inDistance="13.8924" outRotation="-2.40162" outDistance="31.1448" /><CubicDetachedVertex x="-31.1832" y="-28.8027" inRotation="0.333244" inDistance="27.5136" outRotation="2.55359" outDistance="18.0278" /><CubicDetachedVertex x="-36.1832" y="5.19733" inRotation="-2.52134" inDistance="17.2047" outRotation="0.632749" outDistance="18.6011" /><CubicDetachedVertex x="14.8168" y="24.1973" inRotation="-2.39965" inDistance="16.2788" outRotation="0.732815" outDistance="13.4536" /></PointsPath><Fill name="Fill"><LinearGradient startX="-44.8168" startY="-28.8027" endX="-44.8168" endY="28.8027" name="Gradient"><GradientStop colorValue="FFFFCC84" position="0" /><GradientStop colorValue="FFF6AD59" position="0.28" /><GradientStop colorValue="FFDA8840" position="0.72" /><GradientStop colorValue="FFB76A33" position="1" /></LinearGradient></Fill></Shape>
+
+<Shape x="398.817" y="267.803" name="CrownPatchLeft"><PointsPath isClosed="true" name="Path"><CubicDetachedVertex x="-44.8168" y="16.1973" inRotation="1.04272" inDistance="13.8924" outRotation="-0.739975" outDistance="31.1448" /><CubicDetachedVertex x="31.1832" y="-28.8027" inRotation="2.80835" inDistance="27.5136" outRotation="0.588003" outDistance="18.0278" /><CubicDetachedVertex x="36.1832" y="5.19733" inRotation="-0.62025" inDistance="17.2047" outRotation="2.50884" outDistance="18.6011" /><CubicDetachedVertex x="-14.8168" y="24.1973" inRotation="-0.741947" inDistance="16.2788" outRotation="2.40878" outDistance="13.4536" /></PointsPath><Fill name="Fill"><LinearGradient startX="-44.8168" startY="-28.8027" endX="-44.8168" endY="28.8027" name="Gradient"><GradientStop colorValue="FFFFCC84" position="0" /><GradientStop colorValue="FFF6AD59" position="0.28" /><GradientStop colorValue="FFDA8840" position="0.72" /><GradientStop colorValue="FFB76A33" position="1" /></LinearGradient></Fill></Shape>
+
+<Shape x="512" y="302.5" opacity="0.62" name="path"><PointsPath isClosed="true" name="Path"><CubicMirroredVertex x="0" y="-73.5" rotation="3.14159" distance="105" /><CubicDetachedVertex x="-211" y="73.5" inRotation="-1.37758" inDistance="93.7443" outRotation="-1.344" outDistance="80.05" /><CubicMirroredVertex x="0" y="-65.5" rotation="0" distance="102" /><CubicDetachedVertex x="211" y="73.5" inRotation="-1.7976" inDistance="80.05" outRotation="-1.76401" outDistance="93.7443" /></PointsPath><Fill name="Fill"><SolidColor colorValue="FFE4C2BF" name="Color" /></Fill></Shape>
+
+<Shape x="512" y="381" name="HeadBase"><PointsPath isClosed="true" name="Path"><CubicMirroredVertex x="3.05176e-05" y="-155" rotation="3.14159" distance="109" /><CubicDetachedVertex x="-216" y="0" inRotation="-1.40565" inDistance="97.3242" outRotation="1.74085" outDistance="100.449" /><CubicMirroredVertex x="3.05176e-05" y="155" rotation="0" distance="163" /><CubicDetachedVertex x="216" y="0" inRotation="1.40074" inDistance="100.449" outRotation="-1.73594" outDistance="97.3242" /></PointsPath><Fill name="Fill"><RadialGradient startX="0" startY="-105.4" endX="358.317" endY="-105.4" name="Gradient"><GradientStop colorValue="FF79534A" position="0" /><GradientStop colorValue="FF5D3E35" position="0.42" /><GradientStop colorValue="FF3B2C29" position="0.78" /><GradientStop colorValue="FF7E4E32" position="1" /></RadialGradient></Fill></Shape>
+</Node>
+</Node>
+
+<Node name="Neck" id="1:19">
+<Shape x="512" y="521.625" opacity="0.18" name="path"><PointsPath isClosed="true" name="Path"><CubicDetachedVertex x="-81" y="-26.625" outRotation="0.869942" outDistance="41.8688" /><CubicDetachedVertex x="81" y="-26.625" inRotation="2.27165" inDistance="41.8688" /><CubicDetachedVertex x="75" y="15.375" outRotation="2.81304" outDistance="46.4866" /><CubicDetachedVertex x="-75" y="15.375" inRotation="0.328553" inDistance="46.4866" /></PointsPath><Fill name="Fill"><SolidColor colorValue="FF573B30" name="Color" /></Fill></Shape>
+
+<Shape x="512" y="621.375" opacity="0.35" name="path"><PointsPath name="Path"><CubicDetachedVertex x="-70" y="-71.375" outRotation="0.329624" outDistance="40.1622" /><CubicDetachedVertex x="70" y="-71.375" inRotation="2.81197" inDistance="40.1622" /></PointsPath><PointsPath name="Path"><CubicDetachedVertex x="-64" y="-29.375" outRotation="0.375271" outDistance="35.4683" /><CubicDetachedVertex x="64" y="-29.375" inRotation="2.76632" inDistance="35.4683" /></PointsPath><PointsPath name="Path"><CubicDetachedVertex x="-68" y="14.625" outRotation="0.394791" outDistance="39" /><CubicDetachedVertex x="68" y="14.625" inRotation="2.7468" inDistance="39" /></PointsPath><PointsPath name="Path"><CubicDetachedVertex x="-81" y="58.625" outRotation="0.368696" outDistance="47.1699" /><CubicDetachedVertex x="81" y="58.625" inRotation="2.7729" inDistance="47.1699" /></PointsPath><Stroke thickness="3" cap="round" name="Stroke"><SolidColor colorValue="FFFFF0D9" name="Color" /></Stroke></Shape>
+
+<Shape x="512" y="616.125" opacity="0.28" name="path"><PointsPath name="Path"><CubicDetachedVertex x="-71" y="-72.125" outRotation="0.394791" outDistance="39" /><CubicDetachedVertex x="71" y="-72.125" inRotation="2.7468" inDistance="39" /></PointsPath><PointsPath name="Path"><CubicDetachedVertex x="-64" y="-30.125" outRotation="0.450661" outDistance="34.4384" /><CubicDetachedVertex x="64" y="-30.125" inRotation="2.69093" inDistance="34.4384" /></PointsPath><PointsPath name="Path"><CubicDetachedVertex x="-67" y="13.875" outRotation="0.452154" outDistance="38.9102" /><CubicDetachedVertex x="67" y="13.875" inRotation="2.68944" inDistance="38.9102" /></PointsPath><PointsPath name="Path"><CubicDetachedVertex x="-79" y="57.875" outRotation="0.443448" outDistance="44.2832" /><CubicDetachedVertex x="79" y="57.875" inRotation="2.69814" inDistance="44.2832" /></PointsPath><Stroke thickness="3" cap="round" name="Stroke"><SolidColor colorValue="FFAB7858" name="Color" /></Stroke></Shape>
+
+<Shape x="512" y="609.25" name="NeckBelly"><PointsPath isClosed="true" name="Path"><CubicDetachedVertex x="-75" y="-115.25" outRotation="1.36615" outDistance="54.1295" /><CubicDetachedVertex x="-70" y="32.75" inRotation="-1.33971" inDistance="52.3927" outRotation="1.77619" outDistance="24.5153" /><CubicDetachedVertex x="-94" y="101.75" inRotation="-1.26492" inDistance="19.9249" outRotation="0.372988" outDistance="49.3964" /><CubicDetachedVertex x="94" y="101.75" inRotation="2.7686" inDistance="49.3964" outRotation="-1.87668" outDistance="19.9249" /><CubicDetachedVertex x="70" y="32.75" inRotation="1.3654" inDistance="24.5153" outRotation="-1.80189" outDistance="52.3927" /><CubicDetachedVertex x="75" y="-115.25" inRotation="1.77544" inDistance="54.1295" /></PointsPath><Fill name="Fill"><LinearGradient startX="-94" startY="-115.25" endX="94" endY="-115.25" name="Gradient"><GradientStop colorValue="FFB78058" position="0" /><GradientStop colorValue="FFDFC09D" position="0.18" /><GradientStop colorValue="FFF5DDC0" position="0.5" /><GradientStop colorValue="FFDFC09D" position="0.82" /><GradientStop colorValue="FFB78058" position="1" /></LinearGradient></Fill></Shape>
+
+<Shape x="512" y="608.25" name="NeckOutline"><PointsPath isClosed="true" name="Path"><CubicDetachedVertex x="-89" y="-121.25" outRotation="1.34156" outDistance="61.6117" /><CubicDetachedVertex x="-82" y="29.75" inRotation="-1.32121" inDistance="52.6308" outRotation="1.80634" outDistance="25.7099" /><CubicDetachedVertex x="-112" y="104.75" inRotation="-1.22203" inDistance="23.4094" outRotation="0.386876" outDistance="58.3095" /><CubicDetachedVertex x="112" y="104.75" inRotation="2.75472" inDistance="58.3095" outRotation="-1.91957" outDistance="23.4094" /><CubicDetachedVertex x="82" y="29.75" inRotation="1.33525" inDistance="25.7099" outRotation="-1.82038" outDistance="52.6308" /><CubicDetachedVertex x="89" y="-121.25" inRotation="1.80003" inDistance="61.6117" /></PointsPath><Fill name="Fill"><SolidColor colorValue="FF805136" name="Color" /></Fill></Shape>
+</Node>
+
+<Node name="Body" id="1:20">
+<Shape x="742" y="718" opacity="0.25" name="path"><PointsPath name="Path"><CubicDetachedVertex x="34" y="-8" outRotation="2.84067" outDistance="30.3645" /><CubicDetachedVertex x="-34" y="8" inRotation="-0.141897" inDistance="14.1421" /></PointsPath><Stroke thickness="8" cap="round" name="Stroke"><SolidColor colorValue="FFFFE0AC" name="Color" /></Stroke></Shape>
+
+<Shape x="282" y="718" opacity="0.25" name="path"><PointsPath name="Path"><CubicDetachedVertex x="-34" y="-8" outRotation="0.30092" outDistance="30.3645" /><CubicDetachedVertex x="34" y="8" inRotation="-2.9997" inDistance="14.1421" /></PointsPath><Stroke thickness="8" cap="round" name="Stroke"><SolidColor colorValue="FFFFE0AC" name="Color" /></Stroke></Shape>
+
+<Shape x="512" y="775" name="FrontPatchCenter"><PointsPath isClosed="true" name="Path"><CubicDetachedVertex x="-55" y="-48" inRotation="2.9442" inDistance="25.4951" outRotation="-0.0644268" outDistance="31.0644" /><CubicDetachedVertex x="55" y="-48" inRotation="-3.07717" inDistance="31.0644" outRotation="0.197396" outDistance="25.4951" /><CubicDetachedVertex x="82" y="-3" inRotation="-1.16067" inDistance="25.0799" outRotation="1.96932" outDistance="20.6155" /><CubicDetachedVertex x="45" y="48" inRotation="-0.825377" inDistance="17.6918" outRotation="3.07029" outDistance="28.0713" /><CubicDetachedVertex x="-45" y="48" inRotation="0.0713075" inDistance="28.0713" outRotation="-2.31622" outDistance="17.6918" /><CubicDetachedVertex x="-82" y="-3" inRotation="1.17227" inDistance="20.6155" outRotation="-1.98092" outDistance="25.0799" /></PointsPath><Fill name="Fill"><LinearGradient startX="-85.5229" startY="-49.5" endX="-85.5229" endY="49.5" name="Gradient"><GradientStop colorValue="FFFFD392" position="0" /><GradientStop colorValue="FFF8B66A" position="0.45" /><GradientStop colorValue="FFCD833F" position="1" /></LinearGradient></Fill></Shape>
+
+<Shape x="747.105" y="753" name="FrontPatchRight"><PointsPath isClosed="true" name="Path"><CubicDetachedVertex x="35.895" y="-64" inRotation="0.463648" inDistance="44.7214" outRotation="2.76109" outDistance="26.9258" /><CubicDetachedVertex x="-57.105" y="-40" inRotation="-0.159913" inDistance="31.4006" outRotation="1.9513" outDistance="21.5407" /><CubicDetachedVertex x="-57.105" y="6" inRotation="-1.21781" inDistance="20.2485" outRotation="1.96559" outDistance="26" /><CubicDetachedVertex x="-68.105" y="64" inRotation="-2.20355" inDistance="18.6011" outRotation="-0.0370201" outDistance="54.037" /><CubicDetachedVertex x="57.895" y="22" inRotation="2.29744" inDistance="36.1248" outRotation="-0.859337" outDistance="38.2884" /></PointsPath><Fill name="Fill"><LinearGradient startX="-72.4845" startY="-64" endX="-72.4845" endY="64" name="Gradient"><GradientStop colorValue="FFFFD392" position="0" /><GradientStop colorValue="FFF8B66A" position="0.45" /><GradientStop colorValue="FFCD833F" position="1" /></LinearGradient></Fill></Shape>
+
+<Shape x="276.895" y="753" name="FrontPatchLeft"><PointsPath isClosed="true" name="Path"><CubicDetachedVertex x="-35.8951" y="-64" inRotation="2.67795" inDistance="44.7214" outRotation="0.380506" outDistance="26.9258" /><CubicDetachedVertex x="57.1049" y="-40" inRotation="-2.98168" inDistance="31.4006" outRotation="1.19029" outDistance="21.5407" /><CubicDetachedVertex x="57.1049" y="6" inRotation="-1.92379" inDistance="20.2485" outRotation="1.17601" outDistance="26" /><CubicDetachedVertex x="68.1049" y="64" inRotation="-0.938047" inDistance="18.6011" outRotation="-3.10457" outDistance="54.037" /><CubicDetachedVertex x="-57.8951" y="22" inRotation="0.844154" inDistance="36.1248" outRotation="-2.28226" outDistance="38.2884" /></PointsPath><Fill name="Fill"><LinearGradient startX="-72.4845" startY="-64" endX="-72.4845" endY="64" name="Gradient"><GradientStop colorValue="FFFFD392" position="0" /><GradientStop colorValue="FFF8B66A" position="0.45" /><GradientStop colorValue="FFCD833F" position="1" /></LinearGradient></Fill></Shape>
+
+<Shape x="512" y="714.718" opacity="0.12" name="path"><PointsPath isClosed="true" name="Path"><CubicDetachedVertex x="-272" y="-26.7177" inRotation="2.81984" inDistance="15.8114" outRotation="0.321751" outDistance="63.2456" /><CubicDetachedVertex x="0" y="8.28235" inRotation="3.13465" inDistance="144.003" outRotation="0.00694433" outDistance="144.003" /><CubicDetachedVertex x="272" y="-26.7177" inRotation="2.81984" inDistance="63.2456" outRotation="0.321751" outDistance="15.8114" /><CubicDetachedVertex x="303" y="-4.71765" inRotation="-2.18152" inDistance="12.2066" outRotation="2.81636" outDistance="90.7579" /><CubicDetachedVertex x="0" y="26.2823" inRotation="0.0175421" inDistance="114.018" outRotation="3.12405" outDistance="114.018" /><CubicDetachedVertex x="-303" y="-4.71765" inRotation="0.325235" inDistance="90.7579" outRotation="-0.96007" outDistance="12.2066" /></PointsPath><Fill name="Fill"><SolidColor colorValue="FFF9CC95" name="Color" /></Fill></Shape>
+
+<Shape x="512" y="756" name="FrontCoil"><PointsPath isClosed="true" name="Path"><CubicDetachedVertex x="-272" y="-68" inRotation="2.85686" inDistance="42.72" outRotation="0.321751" outDistance="63.2456" /><CubicDetachedVertex x="0" y="-33" inRotation="3.13465" inDistance="144.003" outRotation="0.00694433" outDistance="144.003" /><CubicDetachedVertex x="272" y="-68" inRotation="2.81984" inDistance="63.2456" outRotation="0.28473" outDistance="42.72" /><CubicDetachedVertex x="298" y="14" inRotation="-0.91795" inDistance="42.8019" outRotation="2.23322" outDistance="63.4114" /><CubicMirroredVertex x="0" y="68" rotation="3.14159" distance="122" /><CubicDetachedVertex x="-298" y="14" inRotation="0.90837" inDistance="63.4114" outRotation="-2.22364" outDistance="42.8019" /></PointsPath><Fill name="Fill"><LinearGradient startX="-312.023" startY="-68" endX="-312.023" endY="68" name="Gradient"><GradientStop colorValue="FF865A42" position="0" /><GradientStop colorValue="FF4E342C" position="0.22" /><GradientStop colorValue="FF352827" position="0.65" /><GradientStop colorValue="FF6F4935" position="1" /></LinearGradient></Fill></Shape>
+
+<Shape x="822.126" y="689.5" name="RightOuterPatch"><PointsPath isClosed="true" name="Path"><CubicDetachedVertex x="24.8745" y="-55.5" inRotation="1.22075" inDistance="67.0671" outRotation="-2.03444" outDistance="13.4164" /><CubicDetachedVertex x="-5.12555" y="-90.5" inRotation="0.605545" inDistance="15.8114" outRotation="2.77761" outDistance="22.4722" /><CubicDetachedVertex x="-18.1255" y="-50.5" inRotation="-2.20582" inDistance="23.6008" outRotation="0.944053" outDistance="35.805" /><CubicMirroredVertex x="-22.1255" y="28.5" rotation="2.2143" distance="25" /><CubicDetachedVertex x="-23.1255" y="90.5" inRotation="-2.19628" inDistance="22.2036" outRotation="-0.526627" outDistance="49.7393" /></PointsPath><Fill name="Fill"><LinearGradient startX="-33.1255" startY="-90.5" endX="-33.1255" endY="90.5" name="Gradient"><GradientStop colorValue="FFFFCC84" position="0" /><GradientStop colorValue="FFF6AD59" position="0.28" /><GradientStop colorValue="FFDA8840" position="0.72" /><GradientStop colorValue="FFB76A33" position="1" /></LinearGradient></Fill></Shape>
+
+<Shape x="201.874" y="689.5" name="LeftOuterPatch"><PointsPath isClosed="true" name="Path"><CubicDetachedVertex x="-24.8744" y="-55.5" inRotation="1.92084" inDistance="67.0671" outRotation="-1.10715" outDistance="13.4164" /><CubicDetachedVertex x="5.12556" y="-90.5" inRotation="2.53605" inDistance="15.8114" outRotation="0.363979" outDistance="22.4722" /><CubicDetachedVertex x="18.1256" y="-50.5" inRotation="-0.93577" inDistance="23.6008" outRotation="2.19754" outDistance="35.805" /><CubicMirroredVertex x="22.1256" y="28.5" rotation="0.927295" distance="25" /><CubicDetachedVertex x="23.1256" y="90.5" inRotation="-0.945311" inDistance="22.2036" outRotation="-2.61497" outDistance="49.7393" /></PointsPath><Fill name="Fill"><LinearGradient startX="-33.1256" startY="-90.5" endX="-33.1256" endY="90.5" name="Gradient"><GradientStop colorValue="FFFFCC84" position="0" /><GradientStop colorValue="FFF6AD59" position="0.28" /><GradientStop colorValue="FFDA8840" position="0.72" /><GradientStop colorValue="FFB76A33" position="1" /></LinearGradient></Fill></Shape>
+
+<Shape x="629.605" y="634.463" name="path"><PointsPath isClosed="true" name="Path"><CubicDetachedVertex x="58.3947" y="9.53699" inRotation="2.22364" inDistance="21.4009" outRotation="-1.88284" outDistance="32.573" /><CubicDetachedVertex x="-43.6053" y="-17.463" inRotation="-0.244979" inDistance="45.3542" outRotation="2.81984" outDistance="18.9737" /><CubicMirroredVertex x="-44.6053" y="10.537" rotation="0.336675" distance="21.1896" /><CubicMirroredVertex x="5.39465" y="15.537" rotation="0.605545" distance="15.8114" /></PointsPath><Fill name="Fill"><LinearGradient startX="-58.3947" startY="-22.3454" endX="-58.3947" endY="22.3453" name="Gradient"><GradientStop colorValue="FFFFCC84" position="0" /><GradientStop colorValue="FFF6AD59" position="0.28" /><GradientStop colorValue="FFDA8840" position="0.72" /><GradientStop colorValue="FFB76A33" position="1" /></LinearGradient></Fill></Shape>
+
+<Shape x="394.395" y="634.463" name="path"><PointsPath isClosed="true" name="Path"><CubicDetachedVertex x="-58.3947" y="9.53699" inRotation="0.91795" inDistance="21.4009" outRotation="-1.25875" outDistance="32.573" /><CubicDetachedVertex x="43.6053" y="-17.463" inRotation="-2.89661" inDistance="45.3542" outRotation="0.321751" outDistance="18.9737" /><CubicMirroredVertex x="44.6053" y="10.537" rotation="2.80492" distance="21.1896" /><CubicMirroredVertex x="-5.39465" y="15.537" rotation="2.53605" distance="15.8114" /></PointsPath><Fill name="Fill"><LinearGradient startX="-58.3947" startY="-22.3454" endX="-58.3947" endY="22.3453" name="Gradient"><GradientStop colorValue="FFFFCC84" position="0" /><GradientStop colorValue="FFF6AD59" position="0.28" /><GradientStop colorValue="FFDA8840" position="0.72" /><GradientStop colorValue="FFB76A33" position="1" /></LinearGradient></Fill></Shape>
+
+<Shape x="512" y="626.217" name="path"><PointsPath isClosed="true" name="Path"><CubicDetachedVertex x="-216" y="31.7831" inRotation="-0.714091" inDistance="59.5483" outRotation="-1.45592" outDistance="52.345" /><CubicDetachedVertex x="0" y="-29.2169" inRotation="-3.05914" inDistance="121.413" outRotation="-0.0824572" outDistance="121.413" /><CubicDetachedVertex x="216" y="31.7831" inRotation="-1.68567" inDistance="52.345" outRotation="-2.4275" outDistance="59.5483" /><CubicDetachedVertex x="0" y="3.78308" inRotation="-0.0751272" inDistance="93.2631" outRotation="-3.06647" outDistance="93.2631" /></PointsPath><Fill name="Fill"><SolidColor colorValue="FF553725" name="Color" /></Fill></Shape>
+
+<Shape x="512" y="659" name="CoilInterior"><Ellipse originX="0.5" originY="0.5" width="484" height="164" name="Path" /><Fill name="Fill"><SolidColor colorValue="FF241F20" name="Color" /></Fill></Shape>
+
+<Shape x="629.563" y="567.087" name="path"><PointsPath isClosed="true" name="Path"><CubicDetachedVertex x="46.4366" y="-16.0875" inRotation="1.03584" inDistance="31.3847" outRotation="-3.02448" outDistance="34.2345" /><CubicDetachedVertex x="-48.5634" y="-15.0875" inRotation="-0.152649" inDistance="26.3059" outRotation="2.1294" outDistance="18.868" /><CubicDetachedVertex x="-28.5634" y="13.9125" inRotation="-3.08609" inDistance="18.0278" outRotation="0.0399787" outDistance="25.02" /><CubicMirroredVertex x="27.4366" y="15.9125" rotation="0.571337" distance="16.6433" /></PointsPath><Fill name="Fill"><LinearGradient startX="-52.1884" startY="-18.6339" endX="-52.1884" endY="18.6339" name="Gradient"><GradientStop colorValue="FFFFCC84" position="0" /><GradientStop colorValue="FFF6AD59" position="0.28" /><GradientStop colorValue="FFDA8840" position="0.72" /><GradientStop colorValue="FFB76A33" position="1" /></LinearGradient></Fill></Shape>
+
+<Shape x="394.437" y="567.087" name="path"><PointsPath isClosed="true" name="Path"><CubicDetachedVertex x="-46.4366" y="-16.0875" inRotation="2.10575" inDistance="31.3847" outRotation="-0.117109" outDistance="34.2345" /><CubicDetachedVertex x="48.5634" y="-15.0875" inRotation="-2.98894" inDistance="26.3059" outRotation="1.0122" outDistance="18.868" /><CubicDetachedVertex x="28.5634" y="13.9125" inRotation="-0.0554985" inDistance="18.0278" outRotation="3.10161" outDistance="25.02" /><CubicMirroredVertex x="-27.4366" y="15.9125" rotation="2.57026" distance="16.6433" /></PointsPath><Fill name="Fill"><LinearGradient startX="-52.1884" startY="-18.6339" endX="-52.1884" endY="18.6339" name="Gradient"><GradientStop colorValue="FFFFCC84" position="0" /><GradientStop colorValue="FFF6AD59" position="0.28" /><GradientStop colorValue="FFDA8840" position="0.72" /><GradientStop colorValue="FFB76A33" position="1" /></LinearGradient></Fill></Shape>
+
+<Shape x="760.881" y="611.184" name="RearGoldRight"><PointsPath isClosed="true" name="Path"><CubicDetachedVertex x="60.1194" y="-9.18372" inRotation="1.51204" inDistance="17.0294" outRotation="-2.35619" outDistance="31.1127" /><CubicDetachedVertex x="-29.8806" y="-51.1837" inRotation="0.218669" inDistance="36.8782" outRotation="2.95848" outDistance="27.4591" /><CubicDetachedVertex x="-51.8806" y="-21.1837" inRotation="-2.48055" inDistance="22.8035" outRotation="0.665969" outDistance="17.8045" /><CubicDetachedVertex x="-5.88062" y="3.81628" inRotation="-1.74547" inDistance="17.2627" outRotation="1.3597" outDistance="14.3178" /><CubicDetachedVertex x="-17.8806" y="36.8163" inRotation="-1.74547" inDistance="17.2627" outRotation="1.38545" outDistance="16.2788" /><CubicDetachedVertex x="36.1194" y="41.8163" inRotation="2.44685" inDistance="23.4307" outRotation="-0.682317" outDistance="20.6155" /></PointsPath><Fill name="Fill"><LinearGradient startX="-60.1948" startY="-51.1837" endX="-60.1948" endY="51.1837" name="Gradient"><GradientStop colorValue="FFFFCC84" position="0" /><GradientStop colorValue="FFF6AD59" position="0.28" /><GradientStop colorValue="FFDA8840" position="0.72" /><GradientStop colorValue="FFB76A33" position="1" /></LinearGradient></Fill></Shape>
+
+<Shape x="263.119" y="611.184" name="RearGoldLeft"><PointsPath isClosed="true" name="Path"><CubicDetachedVertex x="-60.1194" y="-9.18372" inRotation="1.62955" inDistance="17.0294" outRotation="-0.785398" outDistance="31.1127" /><CubicDetachedVertex x="29.8806" y="-51.1837" inRotation="2.92292" inDistance="36.8782" outRotation="0.183111" outDistance="27.4591" /><CubicDetachedVertex x="51.8806" y="-21.1837" inRotation="-0.661043" inDistance="22.8035" outRotation="2.47562" outDistance="17.8045" /><CubicDetachedVertex x="5.88062" y="3.81628" inRotation="-1.39612" inDistance="17.2627" outRotation="1.78189" outDistance="14.3178" /><CubicDetachedVertex x="17.8806" y="36.8163" inRotation="-1.39612" inDistance="17.2627" outRotation="1.75614" outDistance="16.2788" /><CubicDetachedVertex x="-36.1194" y="41.8163" inRotation="0.694738" inDistance="23.4307" outRotation="-2.45928" outDistance="20.6155" /></PointsPath><Fill name="Fill"><LinearGradient startX="-60.1948" startY="-51.1837" endX="-60.1948" endY="51.1837" name="Gradient"><GradientStop colorValue="FFFFCC84" position="0" /><GradientStop colorValue="FFF6AD59" position="0.28" /><GradientStop colorValue="FFDA8840" position="0.72" /><GradientStop colorValue="FFB76A33" position="1" /></LinearGradient></Fill></Shape>
+
+<Shape x="512" y="626.648" name="path"><PointsPath isClosed="true" name="Path"><CubicDetachedVertex x="-6.10352e-05" y="-62.6475" inRotation="-2.99009" inDistance="132.518" outRotation="-0.151502" outDistance="132.518" /><CubicDetachedVertex x="318" y="2.35248" inRotation="-2.20225" inDistance="83.006" outRotation="0.934288" outDistance="28.6007" /><CubicDetachedVertex x="331" y="70.3525" inRotation="-1.27934" inDistance="20.8806" outRotation="-1.67249" outDistance="49.2544" /><CubicDetachedVertex x="231" y="-36.6475" inRotation="0.327098" inDistance="59.1354" outRotation="-2.81984" outDistance="69.5701" /><CubicDetachedVertex x="-6.10352e-05" y="-46.6475" inRotation="-0.106265" inDistance="75.4255" outRotation="-3.03533" outDistance="75.4255" /><CubicDetachedVertex x="-231" y="-36.6475" inRotation="-0.321751" inDistance="69.5701" outRotation="2.81449" outDistance="59.1354" /><CubicDetachedVertex x="-331" y="70.3525" inRotation="-1.46911" inDistance="49.2544" outRotation="-1.86225" outDistance="20.8806" /><CubicDetachedVertex x="-318" y="2.35248" inRotation="2.2073" inDistance="28.6007" outRotation="-0.939343" outDistance="83.006" /></PointsPath><Fill name="Fill"><LinearGradient startX="-334.075" startY="-70.3525" endX="-334.075" endY="70.3525" name="Gradient"><GradientStop colorValue="7AFFE7CC" position="0" /><GradientStop colorValue="00FFE7CC" position="0.6" /></LinearGradient></Fill></Shape>
+
+<Shape x="512" y="681.711" name="CoilBase"><PointsPath isClosed="true" name="Path"><CubicDetachedVertex x="-6.10352e-05" y="-130.711" inRotation="-2.98005" inDistance="136.781" outRotation="-0.161543" outDistance="136.781" /><CubicAsymmetricVertex x="335" y="-51.7107" rotation="1.00851" inDistance="95.7183" outDistance="86.2844" /><CubicDetachedVertex x="254" y="117.289" inRotation="-0.226799" inDistance="80.05" outRotation="2.90061" outDistance="121.511" /><CubicDetachedVertex x="-254" y="117.289" inRotation="0.240987" inDistance="121.511" outRotation="-2.91479" outDistance="80.05" /><CubicAsymmetricVertex x="-335" y="-51.7107" rotation="-1.00887" inDistance="86.2844" outDistance="95.7183" /></PointsPath><Fill name="Fill"><LinearGradient startX="-352.785" startY="-139.039" endX="-352.785" endY="139.039" name="Gradient"><GradientStop colorValue="FF865A42" position="0" /><GradientStop colorValue="FF4E342C" position="0.22" /><GradientStop colorValue="FF352827" position="0.65" /><GradientStop colorValue="FF6F4935" position="1" /></LinearGradient></Fill></Shape>
+</Node>
+
+<Node name="Shadows" id="1:21">
+<Shape x="512" y="802" opacity="0.13" name="ellipse"><Ellipse originX="0.5" originY="0.5" width="532" height="36" name="Path" /><Fill name="Fill"><SolidColor colorValue="FF211820" name="Color" /></Fill></Shape>
+
+<Shape x="512" y="807" opacity="0.09" name="ellipse"><Ellipse originX="0.5" originY="0.5" width="614" height="54" name="Path" /><Fill name="Fill"><SolidColor colorValue="FF211820" name="Color" /></Fill></Shape>
+
+<Shape x="512" y="807" opacity="0.05" name="ellipse"><Ellipse originX="0.5" originY="0.5" width="688" height="76" name="Path" /><Fill name="Fill"><SolidColor colorValue="FF211820" name="Color" /></Fill></Shape>
+</Node>
+
+<LinearAnimation name="idle" id="3:1" duration="180" loopValue="loop" exportNameValue="export">
+    <KeyedObject objectId="1:10">
+      <KeyedProperty property="y"><KeyFrameDouble value="480"/><KeyFrameDouble frame="90" value="473" interpolationType="linear"/><KeyFrameDouble frame="180" value="480" interpolationType="linear"/></KeyedProperty>
+      <KeyedProperty property="rotation"><KeyFrameDouble value="0"/></KeyedProperty>
+    </KeyedObject>
+    <KeyedObject objectId="1:19"><KeyedProperty property="scaleY"><KeyFrameDouble value="1"/><KeyFrameDouble frame="90" value="1.012" interpolationType="linear"/><KeyFrameDouble frame="180" value="1" interpolationType="linear"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:20"><KeyedProperty property="scaleY"><KeyFrameDouble value="1"/><KeyFrameDouble frame="90" value="1.005" interpolationType="linear"/><KeyFrameDouble frame="180" value="1" interpolationType="linear"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:12"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:13"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:14"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:15"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:16"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:17"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:18"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+  </LinearAnimation>
+
+<LinearAnimation name="hide_eyes" id="3:2" duration="180" loopValue="loop" exportNameValue="export">
+    <KeyedObject objectId="1:10">
+      <KeyedProperty property="y"><KeyFrameDouble value="488"/><KeyFrameDouble frame="90" value="483" interpolationType="linear"/><KeyFrameDouble frame="180" value="488" interpolationType="linear"/></KeyedProperty>
+      <KeyedProperty property="rotation"><KeyFrameDouble value="0"/></KeyedProperty>
+    </KeyedObject>
+    <KeyedObject objectId="1:19"><KeyedProperty property="scaleY"><KeyFrameDouble value="0.98"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:20"><KeyedProperty property="scaleY"><KeyFrameDouble value="1"/><KeyFrameDouble frame="90" value="1.005" interpolationType="linear"/><KeyFrameDouble frame="180" value="1" interpolationType="linear"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:12"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:13"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:14"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:15"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:16"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:17"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:18"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+  </LinearAnimation>
+
+<LinearAnimation name="peek" id="3:3" duration="120" loopValue="loop" exportNameValue="export">
+    <KeyedObject objectId="1:10">
+      <KeyedProperty property="y"><KeyFrameDouble value="456"/><KeyFrameDouble frame="60" value="451" interpolationType="linear"/><KeyFrameDouble frame="120" value="456" interpolationType="linear"/></KeyedProperty>
+      <KeyedProperty property="rotation"><KeyFrameDouble value="0"/></KeyedProperty>
+    </KeyedObject>
+    <KeyedObject objectId="1:19"><KeyedProperty property="scaleY"><KeyFrameDouble value="1.08"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:20"><KeyedProperty property="scaleY"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:12"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:13"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:14"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:15"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:16"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:17"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:18"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+  </LinearAnimation>
+
+<LinearAnimation name="angry" id="3:4" duration="60" exportNameValue="export">
+    <KeyedObject objectId="1:10">
+      <KeyedProperty property="y"><KeyFrameDouble value="500"/><KeyFrameDouble frame="12" value="508" interpolationType="linear"/><KeyFrameDouble frame="30" value="500" interpolationType="linear"/></KeyedProperty>
+      <KeyedProperty property="rotation"><KeyFrameDouble value="0"/></KeyedProperty>
+    </KeyedObject>
+    <KeyedObject objectId="1:19"><KeyedProperty property="scaleY"><KeyFrameDouble value="0.93"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:20"><KeyedProperty property="scaleY"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:12"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:13"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:14"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:15"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:16"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:17"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:18"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+  </LinearAnimation>
+
+<LinearAnimation name="loading" id="3:5" duration="120" loopValue="loop" exportNameValue="export">
+    <KeyedObject objectId="1:10">
+      <KeyedProperty property="y"><KeyFrameDouble value="480"/><KeyFrameDouble frame="60" value="472" interpolationType="linear"/><KeyFrameDouble frame="120" value="480" interpolationType="linear"/></KeyedProperty>
+      <KeyedProperty property="rotation"><KeyFrameDouble value="-0.018"/><KeyFrameDouble frame="60" value="0.018" interpolationType="linear"/><KeyFrameDouble frame="120" value="-0.018" interpolationType="linear"/></KeyedProperty>
+    </KeyedObject>
+    <KeyedObject objectId="1:19"><KeyedProperty property="scaleY"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:20"><KeyedProperty property="scaleY"><KeyFrameDouble value="1"/><KeyFrameDouble frame="60" value="1.006" interpolationType="linear"/><KeyFrameDouble frame="120" value="1" interpolationType="linear"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:12"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:13"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:14"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:15"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:16"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:17"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:18"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+  </LinearAnimation>
+
+<LinearAnimation name="success" id="3:6" duration="72" exportNameValue="export">
+    <KeyedObject objectId="1:10">
+      <KeyedProperty property="y"><KeyFrameDouble value="480"/><KeyFrameDouble frame="18" value="452" interpolationType="linear"/><KeyFrameDouble frame="36" value="486" interpolationType="linear"/><KeyFrameDouble frame="54" value="476" interpolationType="linear"/><KeyFrameDouble frame="72" value="480" interpolationType="linear"/></KeyedProperty>
+      <KeyedProperty property="rotation"><KeyFrameDouble value="0"/></KeyedProperty>
+    </KeyedObject>
+    <KeyedObject objectId="1:19"><KeyedProperty property="scaleY"><KeyFrameDouble value="1"/><KeyFrameDouble frame="18" value="1.07" interpolationType="linear"/><KeyFrameDouble frame="36" value="0.97" interpolationType="linear"/><KeyFrameDouble frame="72" value="1" interpolationType="linear"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:20"><KeyedProperty property="scaleY"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:12"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:13"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:14"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:15"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:16"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:17"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:18"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/><KeyFrameDouble frame="16" value="0" interpolationType="linear"/><KeyFrameDouble frame="18" value="1" interpolationType="linear"/><KeyFrameDouble frame="34" value="1" interpolationType="linear"/><KeyFrameDouble frame="36" value="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
+  </LinearAnimation>
+
+<LinearAnimation name="confused" id="3:7" duration="120" loopValue="loop" exportNameValue="export">
+    <KeyedObject objectId="1:10">
+      <KeyedProperty property="y"><KeyFrameDouble value="482"/></KeyedProperty>
+      <KeyedProperty property="rotation"><KeyFrameDouble value="0.1"/><KeyFrameDouble frame="60" value="0.16" interpolationType="linear"/><KeyFrameDouble frame="120" value="0.1" interpolationType="linear"/></KeyedProperty>
+    </KeyedObject>
+    <KeyedObject objectId="1:19"><KeyedProperty property="scaleY"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:20"><KeyedProperty property="scaleY"><KeyFrameDouble value="1"/><KeyFrameDouble frame="60" value="1.005" interpolationType="linear"/><KeyFrameDouble frame="120" value="1" interpolationType="linear"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:12"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:13"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:14"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:15"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:16"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:17"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:18"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+  </LinearAnimation>
+
+<LinearAnimation name="sad" id="3:8" duration="180" loopValue="loop" exportNameValue="export">
+    <KeyedObject objectId="1:10">
+      <KeyedProperty property="y"><KeyFrameDouble value="502"/><KeyFrameDouble frame="90" value="506" interpolationType="linear"/><KeyFrameDouble frame="180" value="502" interpolationType="linear"/></KeyedProperty>
+      <KeyedProperty property="rotation"><KeyFrameDouble value="-0.05"/></KeyedProperty>
+    </KeyedObject>
+    <KeyedObject objectId="1:19"><KeyedProperty property="scaleY"><KeyFrameDouble value="0.93"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:20"><KeyedProperty property="scaleY"><KeyFrameDouble value="1"/><KeyFrameDouble frame="90" value="1.004" interpolationType="linear"/><KeyFrameDouble frame="180" value="1" interpolationType="linear"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:12"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:13"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:14"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:15"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:16"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:17"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:18"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+  </LinearAnimation>
+
+<LinearAnimation name="surprised" id="3:9" duration="60" exportNameValue="export">
+    <KeyedObject objectId="1:10">
+      <KeyedProperty property="y"><KeyFrameDouble value="480"/><KeyFrameDouble frame="10" value="458" interpolationType="linear"/><KeyFrameDouble frame="60" value="464" interpolationType="linear"/></KeyedProperty>
+      <KeyedProperty property="rotation"><KeyFrameDouble value="0"/></KeyedProperty>
+    </KeyedObject>
+    <KeyedObject objectId="1:19"><KeyedProperty property="scaleY"><KeyFrameDouble value="1"/><KeyFrameDouble frame="10" value="1.1" interpolationType="linear"/><KeyFrameDouble frame="60" value="1.08" interpolationType="linear"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:20"><KeyedProperty property="scaleY"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:12"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:13"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:14"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:15"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:16"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:17"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:18"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/><KeyFrameDouble frame="8" value="0" interpolationType="linear"/><KeyFrameDouble frame="10" value="1" interpolationType="linear"/></KeyedProperty></KeyedObject>
+  </LinearAnimation>
+
+<LinearAnimation name="sleep" id="3:10" duration="240" loopValue="loop" exportNameValue="export">
+    <KeyedObject objectId="1:10">
+      <KeyedProperty property="y"><KeyFrameDouble value="504"/><KeyFrameDouble frame="120" value="510" interpolationType="linear"/><KeyFrameDouble frame="240" value="504" interpolationType="linear"/></KeyedProperty>
+      <KeyedProperty property="rotation"><KeyFrameDouble value="-0.03"/></KeyedProperty>
+    </KeyedObject>
+    <KeyedObject objectId="1:19"><KeyedProperty property="scaleY"><KeyFrameDouble value="0.92"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:20"><KeyedProperty property="scaleY"><KeyFrameDouble value="1"/><KeyFrameDouble frame="120" value="1.014" interpolationType="linear"/><KeyFrameDouble frame="240" value="1" interpolationType="linear"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:12"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:13"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:14"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:15"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:16"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:17"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="1:18"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+  </LinearAnimation>
+
+<StateMachine name="SnakeController" id="2:1">
+    <StateMachineBool name="isPasswordVisible" id="2:2"/>
+    <StateMachineBool name="isLoading" id="2:3"/>
+    <StateMachineBool name="hasError" id="2:4"/>
+    <StateMachineBool name="isSuccess" id="2:5"/>
+    <StateMachineBool name="isConnected" value="true" id="2:6"/>
+    <StateMachineNumber name="mood" id="2:7"/>
+    <StateMachineTrigger name="triggerSuccess" id="2:8"/>
+    <StateMachineTrigger name="triggerError" id="2:9"/>
+    <StateMachineLayer name="Persistent state" id="2:10">
+      <EntryState x="0" y="0"><StateTransition stateToId="2:20"/></EntryState>
+      <ExitState x="0" y="400"/>
+      <AnyState x="0" y="200">
+        <StateTransition stateToId="2:25" duration="180" enableEarlyExit="true"><TransitionBoolCondition inputId="2:5"/></StateTransition>
+        <StateTransition stateToId="2:24" duration="180" enableEarlyExit="true">
+          <TransitionBoolCondition inputId="2:5" opValue="notEqual"/><TransitionBoolCondition inputId="2:3"/>
+        </StateTransition>
+        <StateTransition stateToId="2:27" duration="180" enableEarlyExit="true">
+          <TransitionBoolCondition inputId="2:5" opValue="notEqual"/><TransitionBoolCondition inputId="2:3" opValue="notEqual"/>
+          <TransitionBoolCondition inputId="2:6" opValue="notEqual"/>
+        </StateTransition>
+        <StateTransition stateToId="2:23" duration="180" enableEarlyExit="true">
+          <TransitionBoolCondition inputId="2:5" opValue="notEqual"/><TransitionBoolCondition inputId="2:3" opValue="notEqual"/>
+          <TransitionBoolCondition inputId="2:6"/><TransitionBoolCondition inputId="2:4"/>
+        </StateTransition>
+        <StateTransition stateToId="2:22" duration="180" enableEarlyExit="true">
+          <TransitionBoolCondition inputId="2:5" opValue="notEqual"/><TransitionBoolCondition inputId="2:3" opValue="notEqual"/>
+          <TransitionBoolCondition inputId="2:6"/><TransitionBoolCondition inputId="2:4" opValue="notEqual"/><TransitionBoolCondition inputId="2:2"/>
+        </StateTransition>
+        <StateTransition stateToId="2:21" duration="140" enableEarlyExit="true">
+          <TransitionBoolCondition inputId="2:5" opValue="notEqual"/><TransitionBoolCondition inputId="2:3" opValue="notEqual"/>
+          <TransitionBoolCondition inputId="2:6"/><TransitionBoolCondition inputId="2:4" opValue="notEqual"/><TransitionBoolCondition inputId="2:2" opValue="notEqual"/>
+          <TransitionNumberCondition inputId="2:7" value="1"/>
+        </StateTransition>
+        <StateTransition stateToId="2:26" duration="220" enableEarlyExit="true">
+          <TransitionBoolCondition inputId="2:5" opValue="notEqual"/><TransitionBoolCondition inputId="2:3" opValue="notEqual"/>
+          <TransitionBoolCondition inputId="2:6"/><TransitionBoolCondition inputId="2:4" opValue="notEqual"/><TransitionBoolCondition inputId="2:2" opValue="notEqual"/>
+          <TransitionNumberCondition inputId="2:7" value="2"/>
+        </StateTransition>
+        <StateTransition stateToId="2:27" duration="220" enableEarlyExit="true">
+          <TransitionBoolCondition inputId="2:5" opValue="notEqual"/><TransitionBoolCondition inputId="2:3" opValue="notEqual"/>
+          <TransitionBoolCondition inputId="2:6"/><TransitionBoolCondition inputId="2:4" opValue="notEqual"/><TransitionBoolCondition inputId="2:2" opValue="notEqual"/>
+          <TransitionNumberCondition inputId="2:7" value="3"/>
+        </StateTransition>
+        <StateTransition stateToId="2:28" duration="70" enableEarlyExit="true">
+          <TransitionBoolCondition inputId="2:5" opValue="notEqual"/><TransitionBoolCondition inputId="2:3" opValue="notEqual"/>
+          <TransitionBoolCondition inputId="2:6"/><TransitionBoolCondition inputId="2:4" opValue="notEqual"/><TransitionBoolCondition inputId="2:2" opValue="notEqual"/>
+          <TransitionNumberCondition inputId="2:7" value="4"/>
+        </StateTransition>
+        <StateTransition stateToId="2:29" duration="400" enableEarlyExit="true">
+          <TransitionBoolCondition inputId="2:5" opValue="notEqual"/><TransitionBoolCondition inputId="2:3" opValue="notEqual"/>
+          <TransitionBoolCondition inputId="2:6"/><TransitionBoolCondition inputId="2:4" opValue="notEqual"/><TransitionBoolCondition inputId="2:2" opValue="notEqual"/>
+          <TransitionNumberCondition inputId="2:7" value="5"/>
+        </StateTransition>
+        <StateTransition stateToId="2:20" duration="220" enableEarlyExit="true">
+          <TransitionBoolCondition inputId="2:5" opValue="notEqual"/><TransitionBoolCondition inputId="2:3" opValue="notEqual"/>
+          <TransitionBoolCondition inputId="2:6"/><TransitionBoolCondition inputId="2:4" opValue="notEqual"/><TransitionBoolCondition inputId="2:2" opValue="notEqual"/>
+          <TransitionNumberCondition inputId="2:7" value="1" opValue="notEqual"/><TransitionNumberCondition inputId="2:7" value="2" opValue="notEqual"/>
+          <TransitionNumberCondition inputId="2:7" value="3" opValue="notEqual"/><TransitionNumberCondition inputId="2:7" value="4" opValue="notEqual"/><TransitionNumberCondition inputId="2:7" value="5" opValue="notEqual"/>
+        </StateTransition>
+      </AnyState>
+      <AnimationState animationId="3:1" id="2:20" x="250" y="0"/>
+      <AnimationState animationId="3:2" id="2:21" x="500" y="0"/>
+      <AnimationState animationId="3:3" id="2:22" x="750" y="0"/>
+      <AnimationState animationId="3:4" id="2:23" x="1000" y="0"/>
+      <AnimationState animationId="3:5" id="2:24" x="1250" y="0"/>
+      <AnimationState animationId="3:6" id="2:25" x="250" y="350"/>
+      <AnimationState animationId="3:7" id="2:26" x="500" y="350"/>
+      <AnimationState animationId="3:8" id="2:27" x="750" y="350"/>
+      <AnimationState animationId="3:9" id="2:28" x="1000" y="350"/>
+      <AnimationState animationId="3:10" id="2:29" x="1250" y="350"/>
+    </StateMachineLayer>
+    <StateMachineLayer name="One-shot events" id="2:30">
+      <EntryState x="0" y="0"><StateTransition stateToId="2:31"/></EntryState>
+      <ExitState x="0" y="400"/>
+      <AnyState x="0" y="200">
+        <StateTransition stateToId="2:32" duration="80" enableEarlyExit="true"><TransitionTriggerCondition inputId="2:8"/></StateTransition>
+        <StateTransition stateToId="2:33" duration="80" enableEarlyExit="true">
+          <TransitionTriggerCondition inputId="2:9"/><TransitionBoolCondition inputId="2:5" opValue="notEqual"/>
+          <TransitionBoolCondition inputId="2:3" opValue="notEqual"/><TransitionBoolCondition inputId="2:6"/>
+        </StateTransition>
+      </AnyState>
+      <BlendStateDirect id="2:31" x="250" y="0"/>
+      <AnimationState animationId="3:6" id="2:32" reset="true" x="500" y="0">
+        <StateTransition stateToId="2:31" duration="180" enableExitTime="true" exitTime="1200"/>
+      </AnimationState>
+      <AnimationState animationId="3:4" id="2:33" reset="true" x="500" y="300">
+        <StateTransition stateToId="2:31" duration="180" enableExitTime="true" exitTime="1000"/>
+      </AnimationState>
+    </StateMachineLayer>
+  </StateMachine>
+</Artboard>
+</Rive>

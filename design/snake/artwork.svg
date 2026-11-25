@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>Snake — frontal Clown ball python</title>
+  <desc>Editable vector artwork. Symmetrical toy-like coils and head, solid black eyes, transparent canvas.</desc>
+  <defs>
+    <linearGradient id="coil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#865A42"/><stop offset="0.22" stop-color="#4E342C"/><stop offset="0.65" stop-color="#352827"/><stop offset="1" stop-color="#6F4935"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFCC84"/><stop offset="0.28" stop-color="#F6AD59"/><stop offset="0.72" stop-color="#DA8840"/><stop offset="1" stop-color="#B76A33"/>
+    </linearGradient>
+    <linearGradient id="frontGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD392"/><stop offset="0.45" stop-color="#F8B66A"/><stop offset="1" stop-color="#CD833F"/>
+    </linearGradient>
+    <radialGradient id="head" gradientUnits="userSpaceOnUse" cx="512" cy="310" r="285">
+      <stop offset="0" stop-color="#96705D"/><stop offset="0.38" stop-color="#755043"/><stop offset="0.72" stop-color="#49332E"/><stop offset="1" stop-color="#2B2225"/>
+    </radialGradient>
+    <radialGradient id="interior" cx="0.5" cy="0.16" r="0.72">
+      <stop offset="0" stop-color="#71452A"/><stop offset="0.3" stop-color="#493025"/><stop offset="0.7" stop-color="#2C2222"/><stop offset="1" stop-color="#211C20"/>
+    </radialGradient>
+    <linearGradient id="neck" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#B78058"/><stop offset="0.18" stop-color="#DFC09D"/><stop offset="0.5" stop-color="#F5DDC0"/><stop offset="0.82" stop-color="#DFC09D"/><stop offset="1" stop-color="#B78058"/>
+    </linearGradient>
+    <linearGradient id="muzzle" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F5BC78"/><stop offset="0.4" stop-color="#FFDCAC"/><stop offset="1" stop-color="#DCAF8C"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE7CC" stop-opacity="0.48"/><stop offset="0.6" stop-color="#FFE7CC" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g id="Shadows">
+    <ellipse cx="512" cy="807" rx="344" ry="38" fill="#211820" opacity="0.05"/>
+    <ellipse cx="512" cy="807" rx="307" ry="27" fill="#211820" opacity="0.09"/>
+    <ellipse cx="512" cy="802" rx="266" ry="18" fill="#211820" opacity="0.13"/>
+  </g>
+  <g id="Body">
+    <path id="CoilBase" d="M512 551 C647 529 796 549 847 630 C893 703 844 781 766 799 C648 828 376 828 258 799 C180 781 131 703 177 630 C228 549 377 529 512 551Z" fill="url(#coil)"/>
+    <path d="M512 564 C643 544 781 562 830 629 C847 652 849 677 843 697 C838 648 799 609 743 590 C677 568 587 572 512 580 C437 572 347 568 281 590 C225 609 186 648 181 697 C175 677 177 652 194 629 C243 562 381 544 512 564Z" fill="url(#rim)"/>
+    <path id="RearGoldLeft" d="M203 602 C225 580 257 568 293 560 C320 565 333 576 315 590 C301 601 272 598 269 615 C266 629 284 631 281 648 C278 664 245 668 227 653 C211 640 202 619 203 602Z" fill="url(#gold)"/>
+    <path id="RearGoldRight" d="M821 602 C799 580 767 568 731 560 C704 565 691 576 709 590 C723 601 752 598 755 615 C758 629 740 631 743 648 C746 664 779 668 797 653 C813 640 822 619 821 602Z" fill="url(#gold)"/>
+    <path d="M348 551 C382 547 417 548 443 552 C453 568 441 580 423 581 C398 582 381 574 367 583 C353 592 332 578 348 551Z" fill="url(#gold)"/>
+    <path d="M676 551 C642 547 607 548 581 552 C571 568 583 580 601 581 C626 582 643 574 657 583 C671 592 692 578 676 551Z" fill="url(#gold)"/>
+    <ellipse id="CoilInterior" cx="512" cy="659" rx="242" ry="82" fill="url(#interior)"/>
+    <path d="M296 658 C302 606 391 587 512 597 C633 587 722 606 728 658 C683 619 605 623 512 630 C419 623 341 619 296 658Z" fill="#553725"/>
+    <path d="M336 644 C346 613 394 606 438 617 C456 623 459 638 439 645 C419 652 402 641 389 650 C376 659 349 661 336 644Z" fill="url(#gold)"/>
+    <path d="M688 644 C678 613 630 606 586 617 C568 623 565 638 585 645 C605 652 622 641 635 650 C648 659 675 661 688 644Z" fill="url(#gold)"/>
+    <path id="LeftOuterPatch" d="M177 634 C183 622 194 608 207 599 C228 607 234 620 220 639 C199 668 209 698 224 718 C239 738 238 762 225 780 C182 755 154 697 177 634Z" fill="url(#gold)"/>
+    <path id="RightOuterPatch" d="M847 634 C841 622 830 608 817 599 C796 607 790 620 804 639 C825 668 815 698 800 718 C785 738 786 762 799 780 C842 755 870 697 847 634Z" fill="url(#gold)"/>
+    <path id="FrontCoil" d="M240 688 C300 708 368 724 512 723 C656 724 724 708 784 688 C825 700 836 736 810 770 C771 820 634 824 512 824 C390 824 253 820 214 770 C188 736 199 700 240 688Z" fill="url(#coil)"/>
+    <path d="M240 688 C300 708 368 724 512 723 C656 724 724 708 784 688 C799 693 808 700 815 710 C729 739 626 743 512 741 C398 743 295 739 209 710 C216 700 225 693 240 688Z" fill="#F9CC95" opacity="0.12"/>
+    <path id="FrontPatchLeft" d="M241 689 C266 699 303 708 334 713 C342 733 327 740 334 759 C344 783 356 802 345 817 C291 815 243 802 219 775 C194 746 201 709 241 689Z" fill="url(#frontGold)"/>
+    <path id="FrontPatchRight" d="M783 689 C758 699 721 708 690 713 C682 733 697 740 690 759 C680 783 668 802 679 817 C733 815 781 802 805 775 C830 746 823 709 783 689Z" fill="url(#frontGold)"/>
+    <path id="FrontPatchCenter" d="M457 727 C488 725 536 725 567 727 C592 732 604 749 594 772 C586 791 569 810 557 823 C529 825 495 825 467 823 C455 810 438 791 430 772 C420 749 432 732 457 727Z" fill="url(#frontGold)"/>
+    <path d="M248 710 C277 719 302 724 316 726" fill="none" stroke="#FFE0AC" stroke-width="8" stroke-linecap="round" opacity="0.25"/>
+    <path d="M776 710 C747 719 722 724 708 726" fill="none" stroke="#FFE0AC" stroke-width="8" stroke-linecap="round" opacity="0.25"/>
+  </g>
+  <g id="Neck">
+    <path id="NeckOutline" d="M423 487 C437 547 443 587 430 638 C424 663 408 691 400 713 C454 735 570 735 624 713 C616 691 600 663 594 638 C581 587 587 547 601 487Z" fill="#805136"/>
+    <path id="NeckBelly" d="M437 494 C448 547 454 591 442 642 C437 666 424 692 418 711 C464 729 560 729 606 711 C600 692 587 666 582 642 C570 591 576 547 587 494Z" fill="url(#neck)"/>
+    <path d="M441 544 C477 559 547 559 583 544 M448 586 C479 601 545 601 576 586 M445 630 C480 647 544 647 579 630 M433 674 C473 693 551 693 591 674" fill="none" stroke="#AB7858" stroke-width="3" opacity="0.28" stroke-linecap="round"/>
+    <path d="M442 550 C480 563 544 563 582 550 M448 592 C481 605 543 605 576 592 M444 636 C480 651 544 651 580 636 M431 680 C475 697 549 697 593 680" fill="none" stroke="#FFF0D9" stroke-width="3" opacity="0.35" stroke-linecap="round"/>
+    <path d="M431 495 C458 527 566 527 593 495 L587 537 C543 552 481 552 437 537Z" fill="#573B30" opacity="0.18"/>
+  </g>
+  <g id="Head">
+    <path id="HeadBase" d="M512 226 C403 226 312 285 296 381 C279 480 349 536 512 536 C675 536 745 480 728 381 C712 285 621 226 512 226Z" fill="url(#head)"/>
+    <path d="M512 229 C407 229 319 284 301 376 C319 298 410 234 512 234 C614 234 705 298 723 376 C705 284 617 229 512 229Z" fill="#FFE0CB" opacity="0.30"/>
+    <path id="CrownPatchLeft" d="M354 284 C377 263 404 248 430 239 C445 249 449 263 435 273 C420 284 396 281 384 292 C374 301 361 296 354 284Z" fill="url(#gold)"/>
+    <path id="CrownPatchRight" d="M670 284 C647 263 620 248 594 239 C579 249 575 263 589 273 C604 284 628 281 640 292 C650 301 663 296 670 284Z" fill="url(#gold)"/>
+    <path id="TempleLeft" d="M310 332 C318 321 332 320 337 334 C345 355 323 366 327 386 C330 403 312 415 294 410 C292 387 299 353 310 332Z" fill="url(#gold)"/>
+    <path id="TempleRight" d="M714 332 C706 321 692 320 687 334 C679 355 701 366 697 386 C694 403 712 415 730 410 C732 387 725 353 714 332Z" fill="url(#gold)"/>
+    <path id="CheekLeft" d="M299 436 C310 417 337 414 348 432 C359 451 383 452 399 444 C414 437 429 448 429 465 C428 490 449 511 474 531 C377 528 317 501 299 466 C295 457 295 445 299 436Z" fill="url(#gold)"/>
+    <path id="CheekRight" d="M725 436 C714 417 687 414 676 432 C665 451 641 452 625 444 C610 437 595 448 595 465 C596 490 575 511 550 531 C647 528 707 501 725 466 C729 457 729 445 725 436Z" fill="url(#gold)"/>
+    <path id="Muzzle" d="M512 447 C490 431 468 436 451 445 C430 443 411 440 394 452 C371 468 383 489 400 500 C426 519 468 533 512 533 C556 533 598 519 624 500 C641 489 653 468 630 452 C613 440 594 443 573 445 C556 436 534 431 512 447Z" fill="url(#muzzle)"/>
+    <g id="Eyes" fill="#08090C">
+      <ellipse id="LeftEye" cx="388" cy="405" rx="29" ry="32"/>
+      <ellipse id="RightEye" cx="636" cy="405" rx="29" ry="32"/>
+    </g>
+    <g id="Eyelids">
+      <g id="ClosedEyes" opacity="0" fill="none" stroke="#08090C" stroke-width="12" stroke-linecap="round">
+        <path d="M360 401 C372 416 402 416 416 401"/>
+        <path d="M608 401 C622 416 652 416 664 401"/>
+      </g>
+      <g id="AngryEyes" opacity="0" fill="url(#head)">
+        <path d="M348 365 L426 399 L430 356 L351 345Z"/>
+        <path d="M676 365 L598 399 L594 356 L673 345Z"/>
+        <path d="M358 375 L418 400 M666 375 L606 400" fill="none" stroke="#2B2424" stroke-width="10" stroke-linecap="round"/>
+      </g>
+    </g>
+    <g id="Nostrils" fill="#211A18">
+      <ellipse cx="481" cy="446" rx="5.5" ry="6"/><ellipse cx="543" cy="446" rx="5.5" ry="6"/>
+    </g>
+    <g id="Mouth" fill="none" stroke="#804B36" stroke-width="3.5" stroke-linecap="round">
+      <path id="NeutralMouth" d="M432 485 C458 501 476 477 512 480 C548 477 566 501 592 485"/>
+      <path id="SmileMouth" opacity="0" d="M432 480 C470 511 554 511 592 480"/>
+      <path id="SadMouth" opacity="0" d="M449 494 C478 476 546 476 575 494"/>
+    </g>
+    <g id="Tongue" opacity="0">
+      <path d="M494 491 C492 513 499 528 512 532 C525 528 532 513 530 491Z" fill="#E98175"/>
+      <path d="M512 497 L512 516" fill="none" stroke="#B64E4C" stroke-width="2" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

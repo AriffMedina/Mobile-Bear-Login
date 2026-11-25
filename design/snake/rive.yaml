@@ -1,0 +1,4 @@
+name: snake
+main: Snake
+output:
+  dir: build
