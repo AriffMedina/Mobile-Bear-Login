@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:login_rive_animation/models/reptile.dart';
 import 'package:login_rive_animation/theme/app_theme.dart';
 import 'package:login_rive_animation/widgets/reptile_actions.dart';
+import 'package:login_rive_animation/widgets/reptile_card.dart';
 
 Future<void> showReptileDetails(
   BuildContext context,
@@ -41,6 +42,13 @@ Future<void> showReptileDetails(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
+              if (reptile.imageUrl?.trim().isNotEmpty ?? false) ...[
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(16),
+                  child: AspectRatio(aspectRatio: 16 / 9, child: ReptilePhoto(reptile: reptile)),
+                ),
+                const SizedBox(height: 16),
+              ],
               Row(
                 children: [
                   Expanded(

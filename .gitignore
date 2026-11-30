@@ -51,3 +51,7 @@ app.*.map.json
 lib/firebase_options.dart
 **/google-services.json
 **/GoogleService-Info.plist
+
+# Supabase project config (copy supabase_config.example.dart)
+lib/supabase_config.dart
+supabase/.temp/

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:login_rive_animation/models/reptile.dart';
 import 'package:login_rive_animation/services/herpetario_api.dart';
 import 'package:login_rive_animation/widgets/date_field.dart';
+import 'package:login_rive_animation/widgets/photo_picker_field.dart';
 
 /// Creates a reptile when [reptile] is null, otherwise edits it.
 /// Pops `true` once the server saved it.
@@ -23,6 +24,8 @@ class _ReptileFormScreenState extends State<ReptileFormScreen> {
   late String? _sex = widget.reptile?.sex;
   late DateTime? _birthDate = widget.reptile?.birthDate;
   late DateTime? _lastFeeding = widget.reptile?.lastFeeding;
+  late String? _imageUrl = widget.reptile?.imageUrl;
+  bool _uploadingPhoto = false;
   Future<List<Species>> _species = HerpetarioApi.fetchSpecies();
   bool _saving = false;
 
@@ -51,7 +54,7 @@ class _ReptileFormScreenState extends State<ReptileFormScreen> {
       birthDate: _birthDate,
       weightGrams: double.tryParse(_weight.text.replaceAll(',', '.')),
       lastFeeding: _lastFeeding,
-      imageUrl: widget.reptile?.imageUrl,
+      imageUrl: _imageUrl,
       notes: _notes.text,
     );
     try {
@@ -97,6 +100,12 @@ class _ReptileFormScreenState extends State<ReptileFormScreen> {
             child: ListView(
               padding: const EdgeInsets.all(20),
               children: [
+                PhotoPickerField(
+                  imageUrl: _imageUrl,
+                  onChanged: (url) => setState(() => _imageUrl = url),
+                  onBusyChanged: (busy) => setState(() => _uploadingPhoto = busy),
+                ),
+                const SizedBox(height: 18),
                 TextFormField(
                   controller: _name,
                   textCapitalization: TextCapitalization.words,
@@ -157,7 +166,7 @@ class _ReptileFormScreenState extends State<ReptileFormScreen> {
                 const SizedBox(height: 24),
                 FilledButton(
                   style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
-                  onPressed: _saving ? null : _save,
+                  onPressed: _saving || _uploadingPhoto ? null : _save,
                   child: _saving
                       ? const SizedBox.square(
                           dimension: 22,
