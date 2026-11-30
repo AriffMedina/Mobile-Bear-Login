@@ -19,7 +19,11 @@ class _ReptilesScreenState extends State<ReptilesScreen> {
 
   Future<void> _reload() async {
     final next = HerpetarioApi.fetchReptiles();
-    setState(() => _reptiles = next);
+    // Block body on purpose: an arrow would return the Future, and setState
+    // asserts on that in debug before scheduling the rebuild, so nothing redraws.
+    setState(() {
+      _reptiles = next;
+    });
     // FutureBuilder presents the error and a retry action on refresh failures.
     await next.then<void>(
       (_) {},
