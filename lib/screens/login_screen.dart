@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:login_rive_animation/animation/snake_controller.dart';
@@ -23,25 +26,42 @@ class _LoginScreenState extends State<LoginScreen> {
   final _snake = SnakeController();
   final _emailCtrl = TextEditingController();
   final _passCtrl = TextEditingController();
+  final _emailFocus = FocusNode();
   final _passwordFocus = FocusNode();
   bool _obscure = true;
   bool _isLoading = false;
+  StreamSubscription<List<ConnectivityResult>>? _network;
 
   @override
   void initState() {
     super.initState();
-    _passwordFocus.addListener(_syncPassword);
+    _emailFocus.addListener(_syncFields);
+    _passwordFocus.addListener(_syncFields);
+    final connectivity = Connectivity();
+    var receivedUpdate = false;
+    _network = connectivity.onConnectivityChanged.listen((results) {
+      receivedUpdate = true;
+      _updateNetwork(results);
+    }, onError: (Object error) => debugPrint('Connectivity: $error'));
+    connectivity.checkConnectivity().then((results) {
+      if (!receivedUpdate) _updateNetwork(results);
+    }, onError: (Object error) => debugPrint('Connectivity: $error'));
+  }
+
+  void _updateNetwork(List<ConnectivityResult> results) {
+    if (mounted) _snake.networkChanged(!results.contains(ConnectivityResult.none));
   }
 
   // La serpiente se tapa los ojos con la contraseña oculta y se asoma si se muestra.
-  void _syncPassword() => _snake.passwordChanged(
-        focused: _passwordFocus.hasFocus,
-        visible: !_obscure,
+  void _syncFields() => _snake.fieldsChanged(
+        focusedEmail: _emailFocus.hasFocus ? _emailCtrl.text : '',
+        passwordFocused: _passwordFocus.hasFocus,
+        passwordVisible: !_obscure,
       );
 
   void _toggleObscure() {
     setState(() => _obscure = !_obscure);
-    _syncPassword();
+    _syncFields();
   }
 
   void _showMessage(String message) {
@@ -51,6 +71,7 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Future<void> _onLogin() async {
+    if (_isLoading) return;
     final email = _emailCtrl.text.trim();
     final pass = _passCtrl.text;
     FocusScope.of(context).unfocus();
@@ -101,11 +122,15 @@ class _LoginScreenState extends State<LoginScreen> {
               LoginFields(
                 emailController: _emailCtrl,
                 passwordController: _passCtrl,
+                emailFocus: _emailFocus,
                 passwordFocus: _passwordFocus,
                 obscure: _obscure,
                 enabled: !_isLoading,
                 // Al volver a escribir, la serpiente deja de estar enojada.
-                onEdited: _snake.clearError,
+                onEdited: () {
+                  _snake.clearError();
+                  _syncFields();
+                },
                 onVisibilityToggle: _toggleObscure,
               ),
               Align(
@@ -158,6 +183,8 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   void dispose() {
+    _network?.cancel();
+    _emailFocus.dispose();
     _passwordFocus.dispose();
     _emailCtrl.dispose();
     _passCtrl.dispose();

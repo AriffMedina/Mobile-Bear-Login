@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
   <title>Snake — frontal Clown ball python</title>
-  <desc>Editable vector artwork. Symmetrical toy-like coils and head, solid black eyes, transparent canvas.</desc>
+  <desc>Editable vector artwork. Coiled body, upturned tail, solid black eyes and a forked tongue, transparent canvas.</desc>
   <defs>
     <linearGradient id="coil" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#865A42"/><stop offset="0.22" stop-color="#4E342C"/><stop offset="0.65" stop-color="#352827"/><stop offset="1" stop-color="#6F4935"/>
@@ -32,6 +32,11 @@
     <ellipse cx="512" cy="807" rx="307" ry="27" fill="#211820" opacity="0.09"/>
     <ellipse cx="512" cy="802" rx="266" ry="18" fill="#211820" opacity="0.13"/>
   </g>
+  <g id="Tail">
+    <path id="TailTip" d="M 752 685 C 803 670 865 645 872 607 C 879 579 864 558 850 546 C 837 536 841 526 856 532 C 896 548 919 586 912 623 C 904 682 850 726 774 752 Z" fill="#50352D"/>
+    <path id="TailBand" d="M 871 591 C 880 596 899 596 913 587 C 916 603 915 616 911 632 C 896 638 881 636 869 630 C 873 617 874 603 871 591 Z" fill="#EAA85F"/>
+    <path id="TailLight" d="M 852 538 C 868 546 882 559 890 575" fill="none" stroke="#BD8B65" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
   <g id="Body">
     <path id="CoilBase" d="M512 551 C647 529 796 549 847 630 C893 703 844 781 766 799 C648 828 376 828 258 799 C180 781 131 703 177 630 C228 549 377 529 512 551Z" fill="url(#coil)"/>
     <path d="M512 564 C643 544 781 562 830 629 C847 652 849 677 843 697 C838 648 799 609 743 590 C677 568 587 572 512 580 C437 572 347 568 281 590 C225 609 186 648 181 697 C175 677 177 652 194 629 C243 562 381 544 512 564Z" fill="url(#rim)"/>
@@ -60,7 +65,7 @@
     <path d="M442 550 C480 563 544 563 582 550 M448 592 C481 605 543 605 576 592 M444 636 C480 651 544 651 580 636 M431 680 C475 697 549 697 593 680" fill="none" stroke="#FFF0D9" stroke-width="3" opacity="0.35" stroke-linecap="round"/>
     <path d="M431 495 C458 527 566 527 593 495 L587 537 C543 552 481 552 437 537Z" fill="#573B30" opacity="0.18"/>
   </g>
-  <g id="Head">
+  <g id="Head" transform="translate(512 480) scale(1.12 1.10) translate(-512 -480)">
     <path id="HeadBase" d="M512 226 C403 226 312 285 296 381 C279 480 349 536 512 536 C675 536 745 480 728 381 C712 285 621 226 512 226Z" fill="url(#head)"/>
     <path d="M512 229 C407 229 319 284 301 376 C319 298 410 234 512 234 C614 234 705 298 723 376 C705 284 617 229 512 229Z" fill="#FFE0CB" opacity="0.30"/>
     <path id="CrownPatchLeft" d="M354 284 C377 263 404 248 430 239 C445 249 449 263 435 273 C420 284 396 281 384 292 C374 301 361 296 354 284Z" fill="url(#gold)"/>
@@ -70,32 +75,33 @@
     <path id="CheekLeft" d="M299 436 C310 417 337 414 348 432 C359 451 383 452 399 444 C414 437 429 448 429 465 C428 490 449 511 474 531 C377 528 317 501 299 466 C295 457 295 445 299 436Z" fill="url(#gold)"/>
     <path id="CheekRight" d="M725 436 C714 417 687 414 676 432 C665 451 641 452 625 444 C610 437 595 448 595 465 C596 490 575 511 550 531 C647 528 707 501 725 466 C729 457 729 445 725 436Z" fill="url(#gold)"/>
     <path id="Muzzle" d="M512 447 C490 431 468 436 451 445 C430 443 411 440 394 452 C371 468 383 489 400 500 C426 519 468 533 512 533 C556 533 598 519 624 500 C641 489 653 468 630 452 C613 440 594 443 573 445 C556 436 534 431 512 447Z" fill="url(#muzzle)"/>
-    <g id="Eyes" fill="#08090C">
-      <ellipse id="LeftEye" cx="388" cy="405" rx="29" ry="32"/>
-      <ellipse id="RightEye" cx="636" cy="405" rx="29" ry="32"/>
+    <ellipse id="LeftBlush" cx="361" cy="450" rx="21" ry="7" fill="#ED986B"/>
+    <ellipse id="RightBlush" cx="663" cy="450" rx="21" ry="7" fill="#ED986B"/>
+    <g id="Eyes">
+      <circle id="LeftEye" cx="388" cy="399" r="27" fill="#000000"/>
+      <circle id="RightEye" cx="636" cy="399" r="27" fill="#000000"/>
     </g>
     <g id="Eyelids">
       <g id="ClosedEyes" opacity="0" fill="none" stroke="#08090C" stroke-width="12" stroke-linecap="round">
         <path d="M360 401 C372 416 402 416 416 401"/>
         <path d="M608 401 C622 416 652 416 664 401"/>
       </g>
-      <g id="AngryEyes" opacity="0" fill="url(#head)">
-        <path d="M348 365 L426 399 L430 356 L351 345Z"/>
-        <path d="M676 365 L598 399 L594 356 L673 345Z"/>
-        <path d="M358 375 L418 400 M666 375 L606 400" fill="none" stroke="#2B2424" stroke-width="10" stroke-linecap="round"/>
+      <g id="AngryEyes" opacity="0">
+        <path id="LeftBrow" d="M 349 367 C 360 361 381 363 399 375" fill="none" stroke="#B48368" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path id="RightBrow" d="M 625 375 C 643 363 664 361 675 367" fill="none" stroke="#B48368" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
       </g>
     </g>
     <g id="Nostrils" fill="#211A18">
       <ellipse cx="481" cy="446" rx="5.5" ry="6"/><ellipse cx="543" cy="446" rx="5.5" ry="6"/>
     </g>
-    <g id="Mouth" fill="none" stroke="#804B36" stroke-width="3.5" stroke-linecap="round">
+    <g id="Mouth" fill="none" stroke="#804B36" stroke-width="5" stroke-linecap="round">
       <path id="NeutralMouth" d="M432 485 C458 501 476 477 512 480 C548 477 566 501 592 485"/>
       <path id="SmileMouth" opacity="0" d="M432 480 C470 511 554 511 592 480"/>
       <path id="SadMouth" opacity="0" d="M449 494 C478 476 546 476 575 494"/>
     </g>
-    <g id="Tongue" opacity="0">
-      <path d="M494 491 C492 513 499 528 512 532 C525 528 532 513 530 491Z" fill="#E98175"/>
-      <path d="M512 497 L512 516" fill="none" stroke="#B64E4C" stroke-width="2" stroke-linecap="round"/>
+    <g id="Tongue" transform="translate(512 480)" opacity="0">
+      <path id="Fork" d="M -7 0 C -6 15 -11 32 -8 46 C -7 57 -18 65 -25 71 C -28 75 -24 77 -20 75 C -9 71 -2 65 2 58 C 8 64 18 70 29 72 C 34 73 35 69 30 66 C 17 59 9 51 7 43 C 4 30 10 15 7 0 Z" fill="#D44D68"/>
+      <path id="TongueHighlight" d="M -1 6 C 0 18 -4 27 -3 38" fill="none" stroke="#FF9EA8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
   </g>
 </svg>

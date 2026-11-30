@@ -2,6 +2,17 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:login_rive_animation/animation/snake_controller.dart';
 
 void main() {
+  test('network loss and restoration update the character without a login', () {
+    final snake = SnakeController()..networkChanged(false);
+    expect(snake.isConnected, isFalse);
+    snake.beginLogin();
+    expect(snake.isConnected, isFalse);
+    snake.fail(disconnected: true);
+    snake.networkChanged(true);
+    expect(snake.isConnected, isTrue);
+    expect(snake.hasError, isFalse);
+  });
+
   test('password focus hides eyes, visibility peeks, blur returns to idle', () {
     final snake = SnakeController();
     expect(snake.mood, SnakeMood.idle);
@@ -32,6 +43,28 @@ void main() {
     expect(snake.isLoading, isFalse);
     expect(snake.isSuccess, isTrue);
     expect(snake.hasError, isFalse);
+  });
+
+  test('an editing notification only clears a credential error', () {
+    final snake = SnakeController()..beginLogin();
+    void edit() {
+      snake.clearError();
+      snake.fieldsChanged(
+        focusedEmail: 'a@b.org',
+        passwordFocused: false,
+        passwordVisible: false,
+      );
+    }
+
+    edit();
+    expect(snake.isLoading, isTrue);
+    snake.fail(disconnected: true);
+    edit();
+    expect(snake.isConnected, isFalse);
+    snake.beginLogin();
+    snake.succeed();
+    edit();
+    expect(snake.isSuccess, isTrue);
   });
 
   test('credential failure clears loading and can be cleared on editing', () {

@@ -5,6 +5,7 @@ class LoginFields extends StatelessWidget {
     super.key,
     required this.emailController,
     required this.passwordController,
+    required this.emailFocus,
     required this.passwordFocus,
     required this.obscure,
     required this.enabled,
@@ -16,6 +17,7 @@ class LoginFields extends StatelessWidget {
 
   final TextEditingController emailController;
   final TextEditingController passwordController;
+  final FocusNode emailFocus;
   final FocusNode passwordFocus;
   final bool obscure;
   final bool enabled;
@@ -30,6 +32,7 @@ class LoginFields extends StatelessWidget {
       //4.8 Vincular el controller del email.
       TextField(
         controller: emailController,
+        focusNode: emailFocus,
         enabled: enabled,
         onChanged: (_) => onEdited(),
         decoration: InputDecoration(

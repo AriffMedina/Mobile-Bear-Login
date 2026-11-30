@@ -4,6 +4,8 @@ enum SnakeMood { idle, hideEyes, confused, sad, surprised, sleep }
 
 /// Holds login state even when the Rive asset has not finished loading.
 class SnakeController {
+  // Used only for the character's expression while typing.
+  static final _completeEmail = RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$');
   StateMachineController? _machine;
   Artboard? _artboard;
   String? _pendingTrigger;
@@ -12,6 +14,7 @@ class SnakeController {
   bool _hasError = false;
   bool _isSuccess = false;
   bool _isConnected = true;
+  bool _hasNetwork = true;
   SnakeMood _mood = SnakeMood.idle;
 
   bool get isPasswordVisible => _isPasswordVisible;
@@ -56,14 +59,42 @@ class SnakeController {
     'isConnected': isConnected,
   };
 
-  void passwordChanged({required bool focused, required bool visible}) {
-    _isPasswordVisible = focused && visible;
-    _mood = focused && !visible ? SnakeMood.hideEyes : SnakeMood.idle;
+  void passwordChanged({required bool focused, required bool visible}) =>
+      fieldsChanged(
+        focusedEmail: '',
+        passwordFocused: focused,
+        passwordVisible: visible,
+      );
+
+  void fieldsChanged({
+    required String focusedEmail,
+    required bool passwordFocused,
+    required bool passwordVisible,
+  }) {
+    _isPasswordVisible = passwordFocused && passwordVisible;
+    final email = focusedEmail.trim();
+    if (passwordFocused) {
+      _mood = passwordVisible ? SnakeMood.idle : SnakeMood.hideEyes;
+    } else if (email.isEmpty) {
+      _mood = SnakeMood.idle;
+    } else {
+      _mood = _completeEmail.hasMatch(email)
+          ? SnakeMood.surprised
+          : SnakeMood.confused;
+    }
     _sync();
   }
 
   void clearError() {
+    if (!_hasError) return;
     _hasError = false;
+    _pendingTrigger = null;
+    _sync();
+  }
+
+  void networkChanged(bool available) {
+    _hasNetwork = available;
+    _isConnected = available;
     _sync();
   }
 
@@ -72,7 +103,7 @@ class SnakeController {
     _hasError = false;
     _isSuccess = false;
     // A retry is the next opportunity to learn whether Firebase is reachable.
-    _isConnected = true;
+    _isConnected = _hasNetwork;
     _pendingTrigger = null;
     _sync();
   }
@@ -90,7 +121,7 @@ class SnakeController {
   void fail({bool disconnected = false}) {
     _isLoading = false;
     _isSuccess = false;
-    _isConnected = !disconnected;
+    _isConnected = _hasNetwork && !disconnected;
     _hasError = !disconnected;
     _pendingTrigger = disconnected ? null : 'triggerError';
     _sync();
@@ -109,6 +140,9 @@ class SnakeController {
       machine.getBoolInput(entry.key)!.change(entry.value);
     }
     machine.getNumberInput('mood')!.change(mood.index.toDouble());
+    // An edit or retry may supersede a one-shot before Rive advances a frame.
+    if (!hasError) machine.getTriggerInput('triggerError')!.change(false);
+    if (!isSuccess) machine.getTriggerInput('triggerSuccess')!.change(false);
     final trigger = _pendingTrigger;
     if (trigger != null) {
       machine.getTriggerInput(trigger)!.fire();
@@ -120,7 +154,6 @@ class SnakeController {
     final machine = _machine;
     if (machine == null) return;
     _artboard?.removeController(machine);
-    machine.dispose();
     _machine = null;
     _artboard = null;
   }
