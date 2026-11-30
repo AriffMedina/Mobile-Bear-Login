@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:login_rive_animation/models/reptile.dart';
 import 'package:login_rive_animation/theme/app_theme.dart';
+import 'package:login_rive_animation/widgets/reptile_details.dart';
 
 class ReptileCard extends StatelessWidget {
   const ReptileCard({super.key, required this.reptile, required this.today});
@@ -10,134 +11,171 @@ class ReptileCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
-    final species = reptile.species;
+    final due = reptile.daysUntilFeeding(today);
+    final nextMeal = due <= 0
+        ? 'Por alimentar'
+        : due == 1
+        ? 'Come mañana'
+        : 'Come en $due días';
     final age = reptile.ageLabel(today);
     final weight = reptile.weightGrams;
-
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
+    final traits = [
+      ?age,
+      if (weight != null) '${weight.round()} g',
+      '${reptile.species.minTemperature.round()}–${reptile.species.maxTemperature.round()} °C',
+    ];
+    return Card(
+      elevation: 0,
+      margin: EdgeInsets.zero,
+      color: Colors.white,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(14),
+        side: const BorderSide(color: Color(0xFFE2E3D9)),
       ),
-      child: Row(
-        children: [
-          _Avatar(reptile: reptile),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+      child: InkWell(
+        onTap: () => showReptileDetails(context, reptile, today),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Stack(
               children: [
-                Text(reptile.name, style: text.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
-                Text(
-                  species.commonName,
-                  style: text.bodySmall?.copyWith(color: AppColors.muted),
+                AspectRatio(
+                  aspectRatio: 1.95,
+                  child: ReptilePhoto(reptile: reptile),
                 ),
-                Text(
-                  species.scientificName,
-                  style: text.bodySmall?.copyWith(
-                    color: AppColors.muted,
-                    fontStyle: FontStyle.italic,
+                Positioned(
+                  left: 10,
+                  bottom: 10,
+                  right: 10,
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: due <= 0
+                            ? const Color(0xFFFFE9BB)
+                            : const Color(0xFFECF5DB),
+                        borderRadius: BorderRadius.circular(7),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 4,
+                        ),
+                        child: Text(
+                          nextMeal,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 11.5,
+                            color: due <= 0
+                                ? const Color(0xFF604015)
+                                : AppColors.moss,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ),
                   ),
-                ),
-                const SizedBox(height: 8),
-                Wrap(
-                  spacing: 6,
-                  runSpacing: 6,
-                  children: [
-                    if (age != null) _Pill(age),
-                    if (weight != null) _Pill('${weight.round()} g'),
-                    _Pill('${species.minTemperature.round()}–${species.maxTemperature.round()} °C'),
-                  ],
                 ),
               ],
             ),
-          ),
-          const SizedBox(width: 8),
-          _FeedingBadge(daysLeft: reptile.daysUntilFeeding(today)),
-        ],
+            Padding(
+              padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    reptile.species.commonName,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 13,
+                      color: AppColors.moss,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    reptile.name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 23,
+                      height: 1.15,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: -.7,
+                    ),
+                  ),
+                  const SizedBox(height: 3),
+                  Text(
+                    reptile.species.scientificName,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontStyle: FontStyle.italic,
+                      fontSize: 13,
+                      color: AppColors.muted,
+                    ),
+                  ),
+                  const Divider(height: 20, color: Color(0xFFE9E9E0)),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          traits.join('  ·  '),
+                          style: const TextStyle(
+                            fontSize: 12.5,
+                            color: AppColors.ink,
+                          ),
+                        ),
+                      ),
+                      const Icon(
+                        Icons.arrow_outward_rounded,
+                        size: 16,
+                        color: AppColors.moss,
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
 }
 
-class _Avatar extends StatelessWidget {
-  const _Avatar({required this.reptile});
-
+class ReptilePhoto extends StatelessWidget {
+  const ReptilePhoto({super.key, required this.reptile});
   final Reptile reptile;
 
   @override
   Widget build(BuildContext context) {
-    final fallback = Center(
-      child: Text(
-        reptile.name.characters.first.toUpperCase(),
-        style: const TextStyle(
-          color: AppColors.moss,
-          fontSize: 24,
-          fontWeight: FontWeight.w700,
+    const missing = ColoredBox(
+      color: Color(0xFFE8EBDD),
+      child: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.hide_image_outlined, color: Color(0xFF657058), size: 24),
+            SizedBox(height: 3),
+            Text(
+              'Sin fotografía',
+              style: TextStyle(fontSize: 12, color: Color(0xFF53614C)),
+            ),
+          ],
         ),
       ),
     );
-    final url = reptile.imageUrl;
-
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(16),
-      child: Container(
-        width: 64,
-        height: 64,
-        color: AppColors.sage,
-        child: url == null
-            ? fallback
-            : Image.network(url, fit: BoxFit.cover, errorBuilder: (_, _, _) => fallback),
-      ),
-    );
-  }
-}
-
-class _Pill extends StatelessWidget {
-  const _Pill(this.label);
-
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-      decoration: BoxDecoration(
-        color: AppColors.sand,
-        borderRadius: BorderRadius.circular(999),
-      ),
-      child: Text(label, style: const TextStyle(fontSize: 12, color: AppColors.ink)),
-    );
-  }
-}
-
-class _FeedingBadge extends StatelessWidget {
-  const _FeedingBadge({required this.daysLeft});
-
-  final int daysLeft;
-
-  @override
-  Widget build(BuildContext context) {
-    final hungry = daysLeft <= 0;
-    final label = hungry ? 'Le toca\ncomer' : 'Come en\n$daysLeft d';
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-      decoration: BoxDecoration(
-        color: hungry ? AppColors.amberSoft : AppColors.sage,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Text(
-        label,
-        textAlign: TextAlign.center,
-        style: TextStyle(
-          fontSize: 11,
-          height: 1.2,
-          fontWeight: FontWeight.w600,
-          color: hungry ? AppColors.amber : AppColors.moss,
-        ),
-      ),
+    final url = reptile.imageUrl?.trim();
+    if (url == null || url.isEmpty) return missing;
+    return Image.network(
+      url,
+      fit: BoxFit.cover,
+      semanticLabel: 'Fotografía de ${reptile.name}',
+      errorBuilder: (_, _, _) => missing,
     );
   }
 }
