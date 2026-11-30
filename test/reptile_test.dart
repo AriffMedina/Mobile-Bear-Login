@@ -87,4 +87,42 @@ void main() {
       expect(reptile(birthDate: null).ageLabel(today), isNull);
     });
   });
+  group('fedOn', () {
+    test('is true only for the same calendar day', () {
+      final r = reptile(lastFeeding: '2026-11-23');
+      expect(r.fedOn(today), isTrue);
+      expect(r.fedOn(DateTime(2026, 11, 24)), isFalse);
+    });
+
+    test('is false when it was never fed on record', () {
+      expect(reptile(lastFeeding: null).fedOn(today), isFalse);
+    });
+  });
+
+  group('reptilePayload', () {
+    test('sends dates as yyyy-MM-dd and trims text', () {
+      final body = reptilePayload(
+        name: '  Nala ',
+        speciesId: 2,
+        sex: 'F',
+        birthDate: DateTime(2024, 3, 5),
+        weightGrams: 1450,
+        lastFeeding: DateTime(2026, 11, 30),
+        notes: ' Muda reciente ',
+      );
+      expect(body['name'], 'Nala');
+      expect(body['birthDate'], '2024-03-05');
+      expect(body['lastFeeding'], '2026-11-30');
+      expect(body['notes'], 'Muda reciente');
+      expect(body['speciesId'], 2);
+    });
+
+    test('sends blank or missing optional fields as null', () {
+      final body = reptilePayload(name: 'Kiwi', speciesId: 4, notes: '   ', imageUrl: '');
+      expect(body['notes'], isNull);
+      expect(body['imageUrl'], isNull);
+      expect(body['birthDate'], isNull);
+      expect(body['weightGrams'], isNull);
+    });
+  });
 }

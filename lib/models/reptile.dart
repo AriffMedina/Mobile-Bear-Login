@@ -83,6 +83,12 @@ class Reptile {
 
   bool isHungry(DateTime today) => daysUntilFeeding(today) <= 0;
 
+  /// True when the last recorded meal was on [day], so feeding again is redundant.
+  bool fedOn(DateTime day) {
+    final last = lastFeeding;
+    return last != null && last.year == day.year && last.month == day.month && last.day == day.day;
+  }
+
   /// Human age such as "8 meses" or "2 años"; null when birth date is unknown.
   String? ageLabel(DateTime today) {
     final birth = birthDate;
@@ -93,4 +99,35 @@ class Reptile {
     final years = months ~/ 12;
     return years == 1 ? '1 año' : '$years años';
   }
+}
+
+/// Body for POST/PUT /reptiles. Dates travel as yyyy-MM-dd, which Spring maps
+/// to LocalDate; blank optional text is sent as null instead of "".
+Map<String, dynamic> reptilePayload({
+  required String name,
+  required int speciesId,
+  String? sex,
+  DateTime? birthDate,
+  double? weightGrams,
+  DateTime? lastFeeding,
+  String? imageUrl,
+  String? notes,
+}) => {
+  'name': name.trim(),
+  'speciesId': speciesId,
+  'sex': sex,
+  'birthDate': _isoDay(birthDate),
+  'weightGrams': weightGrams,
+  'lastFeeding': _isoDay(lastFeeding),
+  'imageUrl': _blankToNull(imageUrl),
+  'notes': _blankToNull(notes),
+};
+
+String? _isoDay(DateTime? d) => d == null
+    ? null
+    : '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+
+String? _blankToNull(String? value) {
+  final trimmed = value?.trim();
+  return trimmed == null || trimmed.isEmpty ? null : trimmed;
 }

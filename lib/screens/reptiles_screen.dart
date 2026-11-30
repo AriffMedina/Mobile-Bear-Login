@@ -2,6 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:login_rive_animation/models/reptile.dart';
 import 'package:login_rive_animation/screens/login_screen.dart';
+import 'package:login_rive_animation/screens/reptile_form_screen.dart';
 import 'package:login_rive_animation/services/herpetario_api.dart';
 import 'package:login_rive_animation/theme/app_theme.dart';
 import 'package:login_rive_animation/widgets/reptile_catalog.dart';
@@ -31,6 +32,14 @@ class _ReptilesScreenState extends State<ReptilesScreen> {
         debugPrint('Reptiles request failed: $error');
       },
     );
+  }
+
+  Future<void> _addReptile() async {
+    final saved = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(builder: (_) => const ReptileFormScreen()),
+    );
+    if (saved == true) await _reload();
   }
 
   Future<void> _logout() async {
@@ -81,6 +90,11 @@ class _ReptilesScreenState extends State<ReptilesScreen> {
           ),
           const SizedBox(width: 8),
         ],
+      ),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: _addReptile,
+        icon: const Icon(Icons.add_rounded),
+        label: const Text('Agregar'),
       ),
       body: FutureBuilder<List<Reptile>>(
         future: _reptiles,

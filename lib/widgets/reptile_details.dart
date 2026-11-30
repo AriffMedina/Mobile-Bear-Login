@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:login_rive_animation/models/reptile.dart';
 import 'package:login_rive_animation/theme/app_theme.dart';
+import 'package:login_rive_animation/widgets/reptile_actions.dart';
 
 Future<void> showReptileDetails(
   BuildContext context,
   Reptile reptile,
-  DateTime today,
-) {
+  DateTime today, {
+  required Future<void> Function() onChanged,
+}) {
   final species = reptile.species;
   final age = reptile.ageLabel(today);
   final weight = reptile.weightGrams;
@@ -94,6 +96,8 @@ Future<void> showReptileDetails(
                   ),
                 ),
               ],
+              const SizedBox(height: 20),
+              ReptileActions(reptile: reptile, today: today, onChanged: onChanged),
             ],
           ),
         ),

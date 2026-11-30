@@ -176,6 +176,7 @@ class _ReptileCatalogState extends State<ReptileCatalog> {
                                   ? ReptileCard(
                                       reptile: visible[row * columns + col],
                                       today: today,
+                                      onChanged: widget.onRefresh,
                                     )
                                   : const SizedBox.shrink(),
                             ),

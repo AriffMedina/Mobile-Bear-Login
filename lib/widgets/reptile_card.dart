@@ -4,10 +4,17 @@ import 'package:login_rive_animation/theme/app_theme.dart';
 import 'package:login_rive_animation/widgets/reptile_details.dart';
 
 class ReptileCard extends StatelessWidget {
-  const ReptileCard({super.key, required this.reptile, required this.today});
+  const ReptileCard({
+    super.key,
+    required this.reptile,
+    required this.today,
+    required this.onChanged,
+  });
 
   final Reptile reptile;
   final DateTime today;
+  // Called after the owner feeds, edits or deletes it, so the catalog reloads.
+  final Future<void> Function() onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +41,7 @@ class ReptileCard extends StatelessWidget {
         side: const BorderSide(color: Color(0xFFE2E3D9)),
       ),
       child: InkWell(
-        onTap: () => showReptileDetails(context, reptile, today),
+        onTap: () => showReptileDetails(context, reptile, today, onChanged: onChanged),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
