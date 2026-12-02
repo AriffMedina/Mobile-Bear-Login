@@ -16,8 +16,12 @@ class HerpetarioApiException implements Exception {
 class HerpetarioApi {
   // Chrome reaches the host as localhost. A physical phone needs the computer's
   // LAN IP (run `ipconfig`); use http://10.0.2.2:8090 for the Android emulator.
-  static const String baseUrl =
-      kIsWeb ? 'http://localhost:8090' : 'http://192.168.20.134:8090';
+  // Override per network without editing code:
+  //   flutter run --dart-define=API_URL=http://<your-pc-ip>:8090
+  static const String baseUrl = String.fromEnvironment(
+    'API_URL',
+    defaultValue: kIsWeb ? 'http://localhost:8090' : 'http://192.168.0.66:8090',
+  );
 
   static const _jsonHeaders = {'Content-Type': 'application/json'};
 

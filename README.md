@@ -50,8 +50,8 @@ humidity ranges, photos, and when each animal is **due to eat**. Authentication 
    `lib/supabase_config.example.dart` to `lib/supabase_config.dart` with your project URL and anon key.
 3. **Firebase:** enable *Email/Password* and *Google* sign-in. Web uses `lib/firebase_options.dart`;
    Android needs `android/app/google-services.json` and the debug SHA-1 registered.
-4. Set `baseUrl` in `lib/services/herpetario_api.dart` (phone: your PC's LAN IP; Android emulator: `http://10.0.2.2:8090`),
-   then `flutter pub get` and `flutter run`.
+4. Point the app at the backend: `flutter run --dart-define=API_URL=http://<your-pc-ip>:8090`
+   (Android emulator: `http://10.0.2.2:8090`; web defaults to `localhost`).
 
 All key files (`firebase_options.dart`, `google-services.json`, `supabase_config.dart`,
 `application-dev.properties`) are gitignored.
