@@ -77,7 +77,7 @@ class _PhotoPickerFieldState extends State<PhotoPickerField> {
       ),
     );
     return ClipRRect(
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: AppRadius.card,
       child: AspectRatio(
         aspectRatio: 16 / 9,
         child: Stack(

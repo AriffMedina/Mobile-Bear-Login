@@ -37,9 +37,8 @@ class LoginFields extends StatelessWidget {
         onChanged: (_) => onEdited(),
         decoration: InputDecoration(
           errorText: emailError,
-          hintText: 'Email',
-          prefixIcon: const Icon(Icons.email),
-          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+          labelText: 'Email',
+          prefixIcon: const Icon(Icons.alternate_email_rounded),
         ),
       ),
       const SizedBox(height: 10),
@@ -52,14 +51,13 @@ class LoginFields extends StatelessWidget {
         obscureText: obscure,
         decoration: InputDecoration(
           errorText: passwordError,
-          hintText: 'Password',
-          prefixIcon: const Icon(Icons.lock),
+          labelText: 'Password',
+          prefixIcon: const Icon(Icons.lock_outline_rounded),
           suffixIcon: IconButton(
             onPressed: enabled ? onVisibilityToggle : null,
             tooltip: obscure ? 'Show password' : 'Hide password',
             icon: Icon(obscure ? Icons.visibility : Icons.visibility_off),
           ),
-          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
         ),
       ),
     ],

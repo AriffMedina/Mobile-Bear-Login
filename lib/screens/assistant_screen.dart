@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:login_rive_animation/services/herpetario_api.dart';
 import 'package:login_rive_animation/theme/app_theme.dart';
+import 'package:login_rive_animation/widgets/markdown_text.dart';
+import 'package:login_rive_animation/widgets/screen_banner.dart';
 import 'package:login_rive_animation/widgets/status_view.dart';
 import 'package:lottie/lottie.dart';
 
@@ -14,10 +16,11 @@ class AssistantScreen extends StatefulWidget {
 
 class _AssistantScreenState extends State<AssistantScreen> {
   static const _suggestions = [
-    'Who needs to be fed today?',
-    'What temperature does a leopard gecko need?',
-    'Which of my reptiles is the heaviest?',
+    (Icons.restaurant_rounded, 'Who needs to be fed today?'),
+    (Icons.thermostat_rounded, 'What temperature does a leopard gecko need?'),
+    (Icons.monitor_weight_outlined, 'Which of my reptiles is the heaviest?'),
   ];
+  static const _maxWidth = 720.0;
 
   final _input = TextEditingController();
   final _scroll = ScrollController();
@@ -64,46 +67,75 @@ class _AssistantScreenState extends State<AssistantScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Herpetarium assistant')),
+      appBar: AppBar(title: const Text('Assistant')),
       body: Column(
         children: [
           Expanded(
-            child: _messages.isEmpty
-                ? _Intro(onPick: _send)
-                : ListView(
-                    controller: _scroll,
-                    padding: const EdgeInsets.all(16),
-                    children: [
-                      for (final m in _messages) _Bubble(text: m['text']!, mine: m['role'] == 'user'),
-                      if (_waiting)
-                        Align(
-                          alignment: Alignment.centerLeft,
-                          child: Lottie.asset(ReptileAnimations.loading, width: 70, height: 70),
-                        ),
-                    ],
-                  ),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: _maxWidth),
+                child: ListView(
+                  controller: _scroll,
+                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+                  children: [
+                    const ScreenBanner(
+                      title: 'Ask the keeper',
+                      subtitle: 'Answers come from your own collection.',
+                    ),
+                    const SizedBox(height: 18),
+                    if (_messages.isEmpty)
+                      for (final (icon, text) in _suggestions) _Suggestion(icon: icon, text: text, onTap: () => _send(text)),
+                    for (final m in _messages) _Bubble(text: m['text']!, mine: m['role'] == 'user'),
+                    if (_waiting)
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: Lottie.asset(ReptileAnimations.loading, width: 64, height: 64),
+                      ),
+                  ],
+                ),
+              ),
+            ),
           ),
-          SafeArea(
-            top: false,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 8, 12),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: TextField(
-                      controller: _input,
-                      enabled: !_waiting,
-                      textInputAction: TextInputAction.send,
-                      onSubmitted: _send,
-                      decoration: const InputDecoration(hintText: 'Ask about your reptiles…'),
+          DecoratedBox(
+            decoration: const BoxDecoration(
+              color: Colors.white,
+              border: Border(top: BorderSide(color: AppColors.line)),
+            ),
+            child: SafeArea(
+              top: false,
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: _maxWidth),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: TextField(
+                            controller: _input,
+                            enabled: !_waiting,
+                            textInputAction: TextInputAction.send,
+                            onSubmitted: _send,
+                            decoration: const InputDecoration(
+                              hintText: 'Ask about your reptiles',
+                              fillColor: AppColors.paper,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        IconButton.filled(
+                          tooltip: 'Send',
+                          style: IconButton.styleFrom(
+                            minimumSize: const Size(52, 52),
+                            shape: RoundedRectangleBorder(borderRadius: AppRadius.control),
+                          ),
+                          onPressed: _waiting ? null : () => _send(_input.text),
+                          icon: const Icon(Icons.arrow_upward_rounded),
+                        ),
+                      ],
                     ),
                   ),
-                  IconButton.filled(
-                    tooltip: 'Send',
-                    onPressed: _waiting ? null : () => _send(_input.text),
-                    icon: const Icon(Icons.send_rounded),
-                  ),
-                ],
+                ),
               ),
             ),
           ),
@@ -120,31 +152,30 @@ class _AssistantScreenState extends State<AssistantScreen> {
   }
 }
 
-class _Intro extends StatelessWidget {
-  const _Intro({required this.onPick});
+class _Suggestion extends StatelessWidget {
+  const _Suggestion({required this.icon, required this.text, required this.onTap});
 
-  final ValueChanged<String> onPick;
+  final IconData icon;
+  final String text;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(24),
-      children: [
-        Lottie.asset(ReptileAnimations.hero, height: 120),
-        const SizedBox(height: 8),
-        Text('Ask me about your collection',
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
-        const SizedBox(height: 4),
-        const Text('Feeding, temperatures, humidity and diets.',
-            textAlign: TextAlign.center, style: TextStyle(color: AppColors.muted)),
-        const SizedBox(height: 20),
-        for (final s in _AssistantScreenState._suggestions)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: ActionChip(label: Text(s), onPressed: () => onPick(s)),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Card(
+        clipBehavior: Clip.antiAlias,
+        child: ListTile(
+          onTap: onTap,
+          leading: CircleAvatar(
+            backgroundColor: AppColors.sage,
+            foregroundColor: AppColors.moss,
+            child: Icon(icon, size: 20),
           ),
-      ],
+          title: Text(text, style: const TextStyle(fontWeight: FontWeight.w600)),
+          trailing: const Icon(Icons.arrow_forward_rounded, color: AppColors.muted),
+        ),
+      ),
     );
   }
 }
@@ -157,19 +188,41 @@ class _Bubble extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Align(
-      alignment: mine ? Alignment.centerRight : Alignment.centerLeft,
-      child: Container(
-        margin: const EdgeInsets.only(bottom: 10),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-        constraints: const BoxConstraints(maxWidth: 320),
-        decoration: BoxDecoration(
-          color: mine ? AppColors.moss : Colors.white,
-          borderRadius: BorderRadius.circular(16),
-          border: mine ? null : Border.all(color: const Color(0xFFE2E3D9)),
+    const corner = Radius.circular(14);
+    const tail = Radius.circular(4);
+    final bubble = Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      constraints: const BoxConstraints(maxWidth: 480),
+      decoration: BoxDecoration(
+        color: mine ? AppColors.moss : Colors.white,
+        border: mine ? null : Border.all(color: AppColors.line),
+        borderRadius: BorderRadius.only(
+          topLeft: mine ? corner : tail,
+          topRight: corner,
+          bottomLeft: corner,
+          bottomRight: mine ? tail : corner,
         ),
-        child: SelectableText(text, style: TextStyle(color: mine ? Colors.white : AppColors.ink)),
       ),
+      child: mine
+          ? Text(text, style: const TextStyle(color: Colors.white, fontSize: 15, height: 1.4))
+          : MarkdownText(text, style: const TextStyle(color: AppColors.ink, fontSize: 15, height: 1.45)),
+    );
+    if (mine) return Align(alignment: Alignment.centerRight, child: bubble);
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Padding(
+          padding: EdgeInsets.only(right: 10, top: 2),
+          child: CircleAvatar(
+            radius: 16,
+            backgroundColor: AppColors.sage,
+            foregroundColor: AppColors.moss,
+            child: Icon(Icons.spa_rounded, size: 18),
+          ),
+        ),
+        Flexible(child: bubble),
+      ],
     );
   }
 }

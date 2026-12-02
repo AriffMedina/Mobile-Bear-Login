@@ -85,7 +85,7 @@ class _ReptileActionsState extends State<ReptileActions> {
           style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(50)),
           onPressed: _busy || fedToday
               ? null
-              : () => _run(() => HerpetarioApi.feedReptile(reptile.id), '${reptile.name} was fed today 🦎'),
+              : () => _run(() => HerpetarioApi.feedReptile(reptile.id), '${reptile.name} was fed today'),
           icon: Icon(fedToday ? Icons.check_circle_rounded : Icons.restaurant_rounded),
           label: Text(fedToday ? 'Fed today' : 'Feed today'),
         ),

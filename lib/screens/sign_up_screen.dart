@@ -2,6 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:login_rive_animation/theme/app_theme.dart';
 import 'package:login_rive_animation/utils/auth_validators.dart';
+import 'package:login_rive_animation/widgets/screen_banner.dart';
 import 'package:login_rive_animation/widgets/status_view.dart';
 import 'package:lottie/lottie.dart';
 
@@ -61,24 +62,23 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
     return Scaffold(
       appBar: AppBar(),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Center(child: Lottie.asset(ReptileAnimations.hero, height: 120)),
-              Text('Join the herpetarium',
-                  style: text.headlineSmall?.copyWith(fontWeight: FontWeight.w700)),
+      body: FocusedColumn(
+        maxWidth: 440,
+        children: [
+              Center(child: Lottie.asset(ReptileAnimations.hero, height: 110)),
               const SizedBox(height: 4),
-              Text('Create your account with your school email.',
-                  style: text.bodyMedium?.copyWith(color: AppColors.muted)),
+              Text('Join the herpetarium', textAlign: TextAlign.center,
+                  style: displayFont.copyWith(fontSize: 34, letterSpacing: -1.2)),
+              const SizedBox(height: 6),
+              Text('Create your account with your school email.', textAlign: TextAlign.center,
+                  style: text.bodyMedium?.copyWith(color: AppColors.muted, fontSize: 15)),
               const SizedBox(height: 24),
               TextField(
                 controller: _emailCtrl,
                 keyboardType: TextInputType.emailAddress,
                 onChanged: (_) => setState(() {}),
                 decoration: InputDecoration(
+                  labelText: 'School email',
                   hintText: 'your.name@$institutionalDomain',
                   prefixIcon: const Icon(Icons.alternate_email_rounded),
                   errorText: emailError,
@@ -90,7 +90,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 obscureText: _obscure,
                 onChanged: (_) => setState(() {}),
                 decoration: InputDecoration(
-                  hintText: 'Password',
+                  labelText: 'Password',
                   prefixIcon: const Icon(Icons.lock_outline_rounded),
                   suffixIcon: IconButton(
                     onPressed: () => setState(() => _obscure = !_obscure),
@@ -104,7 +104,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 obscureText: _obscure,
                 onChanged: (_) => setState(() {}),
                 decoration: InputDecoration(
-                  hintText: 'Confirm password',
+                  labelText: 'Confirm password',
                   prefixIcon: const Icon(Icons.lock_reset_rounded),
                   errorText: confirmError,
                 ),
@@ -112,17 +112,14 @@ class _SignUpScreenState extends State<SignUpScreen> {
               const SizedBox(height: 24),
               FilledButton(
                 onPressed: _isLoading ? null : _signUp,
-                style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
-                child: _isLoading
+                                child: _isLoading
                     ? const SizedBox.square(
                         dimension: 22,
                         child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.white),
                       )
                     : const Text('Create account'),
               ),
-            ],
-          ),
-        ),
+        ],
       ),
     );
   }

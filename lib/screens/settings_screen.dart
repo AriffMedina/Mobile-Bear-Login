@@ -2,6 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:login_rive_animation/screens/login_screen.dart';
 import 'package:login_rive_animation/widgets/profile_badge.dart';
+import 'package:login_rive_animation/widgets/screen_banner.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -21,8 +22,9 @@ class SettingsScreen extends StatelessWidget {
     final user = FirebaseAuth.instance.currentUser;
     return Scaffold(
       appBar: AppBar(title: const Text('Settings')),
-      body: ListView(
-        padding: const EdgeInsets.all(20),
+      body: FocusedColumn(
+        maxWidth: 560,
+        centerVertically: false,
         children: [
           if (user == null)
             const Text('No account is signed in.')
@@ -30,10 +32,7 @@ class SettingsScreen extends StatelessWidget {
             ProfileBadge(profile: ProfileInfo.fromUser(user)),
           const SizedBox(height: 24),
           OutlinedButton.icon(
-            style: OutlinedButton.styleFrom(
-              minimumSize: const Size.fromHeight(50),
-              foregroundColor: Theme.of(context).colorScheme.error,
-            ),
+            style: OutlinedButton.styleFrom(foregroundColor: Theme.of(context).colorScheme.error),
             onPressed: () => _signOut(context),
             icon: const Icon(Icons.logout_rounded),
             label: const Text('Sign out'),

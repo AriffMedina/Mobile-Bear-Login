@@ -2,6 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:login_rive_animation/theme/app_theme.dart';
+import 'package:login_rive_animation/widgets/screen_banner.dart';
 
 /// Plain view of the signed-in account, so the badge renders without Firebase.
 class ProfileInfo {
@@ -57,7 +58,8 @@ String formatDay(DateTime? date) {
   return '${_months[local.month - 1]} ${local.day}, ${local.year}';
 }
 
-/// The account "ID badge": avatar, name, email, sign-in method, dates and UID.
+/// The account "ID badge": banner with avatar, name and email, then the
+/// account facts (sign-in method, dates, UID) in one card.
 class ProfileBadge extends StatelessWidget {
   const ProfileBadge({super.key, required this.profile});
 
@@ -65,54 +67,38 @@ class ProfileBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
     final photo = profile.photoUrl;
-    return Card(
-      elevation: 0,
-      color: Colors.white,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
-        side: const BorderSide(color: Color(0xFFE2E3D9)),
-      ),
-      child: Column(
-        children: [
-          Container(
-            height: 64,
-            decoration: const BoxDecoration(
-              color: AppColors.moss,
-              borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-            ),
-            alignment: Alignment.center,
-            child: const Text(
-              'HERPETARIUM · KEEPER',
-              style: TextStyle(color: Colors.white, letterSpacing: 2, fontWeight: FontWeight.w700),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ScreenBanner(
+          title: profile.name,
+          subtitle: profile.email,
+          leading: CircleAvatar(
+            radius: 34,
+            backgroundColor: AppColors.sage,
+            foregroundImage: photo == null ? null : NetworkImage(photo),
+            child: Text(
+              profile.initials,
+              style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: AppColors.moss),
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
+        ),
+        const SizedBox(height: 16),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
             child: Column(
               children: [
-                CircleAvatar(
-                  radius: 42,
-                  backgroundColor: AppColors.sage,
-                  foregroundImage: photo == null ? null : NetworkImage(photo),
-                  child: Text(
-                    profile.initials,
-                    style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w700, color: AppColors.moss),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                Text(profile.name, style: text.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
-                Text(profile.email, style: text.bodyMedium?.copyWith(color: AppColors.muted)),
-                const SizedBox(height: 10),
-                Chip(
-                  avatar: Icon(profile.provider == 'google.com' ? Icons.g_mobiledata_rounded : Icons.mail_outline_rounded),
-                  label: Text(profile.providerLabel),
-                ),
-                const Divider(height: 28),
-                _Row(label: 'Member since', value: formatDay(profile.createdAt)),
-                _Row(label: 'Last sign-in', value: formatDay(profile.lastSignIn)),
                 _Row(
+                  icon: profile.provider == 'google.com' ? Icons.g_mobiledata_rounded : Icons.mail_outline_rounded,
+                  label: 'Signed in with',
+                  value: profile.providerLabel,
+                ),
+                _Row(icon: Icons.event_available_rounded, label: 'Member since', value: formatDay(profile.createdAt)),
+                _Row(icon: Icons.login_rounded, label: 'Last sign-in', value: formatDay(profile.lastSignIn)),
+                _Row(
+                  icon: Icons.fingerprint_rounded,
                   label: 'UID',
                   value: profile.uid,
                   trailing: IconButton(
@@ -127,15 +113,16 @@ class ProfileBadge extends StatelessWidget {
               ],
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
 
 class _Row extends StatelessWidget {
-  const _Row({required this.label, required this.value, this.trailing});
+  const _Row({required this.icon, required this.label, required this.value, this.trailing});
 
+  final IconData icon;
   final String label;
   final String value;
   final Widget? trailing;
@@ -143,13 +130,21 @@ class _Row extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
+      padding: const EdgeInsets.symmetric(vertical: 10),
       child: Row(
         children: [
-          SizedBox(width: 110, child: Text(label, style: const TextStyle(color: AppColors.muted))),
+          Icon(icon, size: 22, color: AppColors.moss),
+          const SizedBox(width: 14),
           Expanded(
-            child: Text(value, textAlign: TextAlign.end, overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontWeight: FontWeight.w600)),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(label, style: const TextStyle(fontSize: 12.5, color: AppColors.muted)),
+                const SizedBox(height: 2),
+                Text(value, overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontWeight: FontWeight.w600, color: AppColors.ink)),
+              ],
+            ),
           ),
           ?trailing,
         ],

@@ -8,7 +8,9 @@ import 'package:login_rive_animation/animation/snake_controller.dart';
 import 'package:login_rive_animation/screens/reptiles_screen.dart';
 import 'package:login_rive_animation/screens/sign_up_screen.dart';
 import 'package:login_rive_animation/widgets/forgot_password_dialog.dart';
+import 'package:login_rive_animation/theme/app_theme.dart';
 import 'package:login_rive_animation/widgets/login_fields.dart';
+import 'package:login_rive_animation/widgets/screen_banner.dart';
 import 'package:login_rive_animation/widgets/snake_character.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -154,78 +156,84 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Column(
-            children: [
-              SnakeCharacter(controller: _snake),
-              const SizedBox(height: 10),
-              LoginFields(
-                emailController: _emailCtrl,
-                passwordController: _passCtrl,
-                emailFocus: _emailFocus,
-                passwordFocus: _passwordFocus,
-                obscure: _obscure,
-                enabled: !_isLoading,
-                // Typing again calms the snake down.
-                onEdited: () {
-                  _snake.clearError();
-                  _syncFields();
-                },
-                onVisibilityToggle: _toggleObscure,
-              ),
-              Align(
-                alignment: Alignment.centerRight,
-                child: TextButton(
-                  onPressed: () => showForgotPasswordDialog(
-                    context,
-                    initialEmail: _emailCtrl.text.trim(),
-                  ),
-                  child: const Text(
-                    'Forgot your password?',
-                    style: TextStyle(decoration: TextDecoration.underline),
-                  ),
+      body: FocusedColumn(
+        maxWidth: 440,
+        children: [
+          SnakeCharacter(controller: _snake),
+          const SizedBox(height: 8),
+          Text('Herpetarium', textAlign: TextAlign.center, style: displayFont.copyWith(fontSize: 38, letterSpacing: -1.4)),
+          const SizedBox(height: 6),
+          const Text(
+            'Sign in to look after your reptiles.',
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 15, color: AppColors.muted),
+          ),
+          const SizedBox(height: 24),
+          LoginFields(
+            emailController: _emailCtrl,
+            passwordController: _passCtrl,
+            emailFocus: _emailFocus,
+            passwordFocus: _passwordFocus,
+            obscure: _obscure,
+            enabled: !_isLoading,
+            // Typing again calms the snake down.
+            onEdited: () {
+              _snake.clearError();
+              _syncFields();
+            },
+            onVisibilityToggle: _toggleObscure,
+          ),
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton(
+              onPressed: () => showForgotPasswordDialog(context, initialEmail: _emailCtrl.text.trim()),
+              child: const Text('Forgot your password?'),
+            ),
+          ),
+          FilledButton(
+            onPressed: _isLoading ? null : _onLogin,
+            child: _isLoading
+                ? const SizedBox.square(
+                    dimension: 22,
+                    child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.white),
+                  )
+                : const Text('Log in'),
+          ),
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: 16),
+            child: Row(
+              children: [
+                Expanded(child: Divider()),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 12),
+                  child: Text('or', style: TextStyle(color: AppColors.muted)),
                 ),
-              ),
-              FilledButton(
-                onPressed: _isLoading ? null : _onLogin,
-                style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(50)),
-                child: _isLoading
-                    ? const SizedBox.square(
-                        dimension: 22,
-                        child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.white),
-                      )
-                    : const Text('Login'),
-              ),
-              const SizedBox(height: 12),
-              OutlinedButton.icon(
-                onPressed: _isLoading ? null : _onGoogle,
-                style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(50)),
-                icon: const Icon(Icons.g_mobiledata_rounded, size: 30),
-                label: const Text('Continue with Google'),
-              ),
-              const SizedBox(height: 20),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Text("Don't have an account?"),
-                  // push (not replacement) so the user can come back to login.
-                  TextButton(
-                    onPressed: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (_) => const SignUpScreen()),
-                    ),
-                    child: const Text(
-                      'Sign up',
-                      style: TextStyle(fontWeight: FontWeight.bold, decoration: TextDecoration.underline),
-                    ),
-                  ),
-                ],
+                Expanded(child: Divider()),
+              ],
+            ),
+          ),
+          OutlinedButton.icon(
+            onPressed: _isLoading ? null : _onGoogle,
+            icon: const Icon(Icons.g_mobiledata_rounded, size: 30),
+            label: const Text('Continue with Google'),
+          ),
+          const SizedBox(height: 20),
+          Wrap(
+            alignment: WrapAlignment.center,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              const Text("Don't have an account?", style: TextStyle(color: AppColors.muted)),
+              // push (not replacement) so the user can come back to login.
+              TextButton(
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const SignUpScreen()),
+                ),
+                child: const Text('Sign up'),
               ),
             ],
           ),
-        ),
+        ],
       ),
     );
   }
