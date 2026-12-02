@@ -4,6 +4,12 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// google-services.json is gitignored (it holds project keys), so the plugin
+// only runs once the file has been downloaded from the Firebase console.
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
+}
+
 android {
     namespace = "com.example.login_rive_animation"
     compileSdk = flutter.compileSdkVersion
