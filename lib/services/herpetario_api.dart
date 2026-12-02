@@ -43,6 +43,13 @@ class HerpetarioApi {
 
   static Future<void> deleteReptile(int id) => _send('DELETE', '/reptiles/$id');
 
+  /// [messages] is the whole conversation as `{role: user|model, text}`;
+  /// the backend grounds the answer on the collection and calls the AI provider.
+  static Future<String> askAssistant(List<Map<String, String>> messages) async {
+    final body = await _send('POST', '/assistant/chat', {'messages': messages}) as Map<String, dynamic>;
+    return body['reply'] as String;
+  }
+
   static Reptile _reptile(Object? json) => Reptile.fromJson(json as Map<String, dynamic>);
 
   static Future<Object?> _send(String method, String path, [Map<String, dynamic>? payload]) async {

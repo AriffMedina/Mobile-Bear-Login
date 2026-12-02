@@ -1,6 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:login_rive_animation/models/reptile.dart';
+import 'package:login_rive_animation/screens/assistant_screen.dart';
 import 'package:login_rive_animation/screens/login_screen.dart';
 import 'package:login_rive_animation/screens/reptile_form_screen.dart';
 import 'package:login_rive_animation/screens/settings_screen.dart';
@@ -83,6 +84,14 @@ class _ReptilesScreenState extends State<ReptilesScreen> {
             tooltip: 'Actualizar catálogo',
             onPressed: _reload,
             icon: const Icon(Icons.refresh_rounded),
+          ),
+          IconButton(
+            tooltip: 'Assistant',
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const AssistantScreen()),
+            ),
+            icon: const Icon(Icons.auto_awesome_rounded),
           ),
           IconButton(
             tooltip: 'Settings',
