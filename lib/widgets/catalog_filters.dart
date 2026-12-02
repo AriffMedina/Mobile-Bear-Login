@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:login_rive_animation/models/reptile.dart';
 import 'package:login_rive_animation/theme/app_theme.dart';
+import 'package:login_rive_animation/widgets/voice_search_button.dart';
 
 class CatalogFilters extends StatelessWidget {
   const CatalogFilters({
@@ -33,9 +34,17 @@ class CatalogFilters extends StatelessWidget {
       decoration: InputDecoration(
         hintText: 'Buscar por nombre o especie',
         prefixIcon: const Icon(Icons.search_rounded),
-        suffixIcon: controller.text.isEmpty
-            ? null
-            : IconButton(
+        suffixIcon: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            VoiceSearchButton(
+              onResult: (spoken) {
+                controller.text = spoken;
+                onSearch(spoken);
+              },
+            ),
+            if (controller.text.isNotEmpty)
+              IconButton(
                 tooltip: 'Borrar búsqueda',
                 icon: const Icon(Icons.close_rounded),
                 onPressed: () {
@@ -43,6 +52,8 @@ class CatalogFilters extends StatelessWidget {
                   onSearch('');
                 },
               ),
+          ],
+        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(color: Color(0xFFD9DDD0)),
