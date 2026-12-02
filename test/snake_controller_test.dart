@@ -79,4 +79,11 @@ void main() {
     snake.beginLogin();
     expect(snake.isSuccess, isFalse);
   });
+  test('cancelling a login stops loading without an error', () {
+    final snake = SnakeController()..beginLogin();
+    snake.cancelLogin();
+    expect(snake.isLoading, isFalse);
+    expect(snake.hasError, isFalse);
+    expect(snake.isSuccess, isFalse);
+  });
 }

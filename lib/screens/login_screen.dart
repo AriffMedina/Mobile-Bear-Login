@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:login_rive_animation/animation/snake_controller.dart';
 import 'package:login_rive_animation/screens/reptiles_screen.dart';
@@ -88,14 +89,7 @@ class _LoginScreenState extends State<LoginScreen> {
     try {
       await FirebaseAuth.instance.signInWithEmailAndPassword(email: email, password: pass);
       if (!mounted) return;
-      _snake.succeed();
-      // Deja que la animación de éxito se vea antes de salir de la pantalla.
-      await Future.delayed(const Duration(milliseconds: 1500));
-      if (!mounted) return;
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (_) => const ReptilesScreen()),
-      );
+      await _celebrateAndEnter();
     } on FirebaseAuthException catch (e) {
       debugPrint('FirebaseAuth error: ${e.code}');
       if (!mounted) return;
@@ -106,6 +100,54 @@ class _LoginScreenState extends State<LoginScreen> {
       _showMessage(offline
           ? 'Sin conexión. Revisa tu internet e inténtalo de nuevo.'
           : _invalidCredentials);
+    }
+  }
+
+  Future<void> _celebrateAndEnter() async {
+    _snake.succeed();
+    // Deja que la animación de éxito se vea antes de salir de la pantalla.
+    await Future.delayed(const Duration(milliseconds: 1500));
+    if (!mounted) return;
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (_) => const ReptilesScreen()),
+    );
+  }
+
+  // Closing the Google window is a choice, not a failure.
+  static const _googleCancelCodes = {
+    'popup-closed-by-user',
+    'cancelled-popup-request',
+    'web-context-canceled',
+    'canceled',
+  };
+
+  Future<void> _onGoogle() async {
+    if (_isLoading) return;
+    setState(() => _isLoading = true);
+    _snake.beginLogin();
+    try {
+      final provider = GoogleAuthProvider();
+      // Web opens a popup; Android/iOS open Google in the system browser,
+      // which needs the app's SHA-1 registered in Firebase.
+      await (kIsWeb
+          ? FirebaseAuth.instance.signInWithPopup(provider)
+          : FirebaseAuth.instance.signInWithProvider(provider));
+      if (!mounted) return;
+      await _celebrateAndEnter();
+    } on FirebaseAuthException catch (e) {
+      debugPrint('Google sign-in error: ${e.code}');
+      if (!mounted) return;
+      setState(() => _isLoading = false);
+      if (_googleCancelCodes.contains(e.code)) {
+        _snake.cancelLogin();
+        return;
+      }
+      final offline = e.code == 'network-request-failed';
+      _snake.fail(disconnected: offline);
+      _showMessage(offline
+          ? 'Sin conexión. Revisa tu internet e inténtalo de nuevo.'
+          : 'No se pudo iniciar sesión con Google. Inténtalo de nuevo.');
     }
   }
 
@@ -155,6 +197,13 @@ class _LoginScreenState extends State<LoginScreen> {
                         child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.white),
                       )
                     : const Text('Login'),
+              ),
+              const SizedBox(height: 12),
+              OutlinedButton.icon(
+                onPressed: _isLoading ? null : _onGoogle,
+                style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(50)),
+                icon: const Icon(Icons.g_mobiledata_rounded, size: 30),
+                label: const Text('Continuar con Google'),
               ),
               const SizedBox(height: 20),
               Row(

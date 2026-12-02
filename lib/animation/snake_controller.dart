@@ -118,6 +118,14 @@ class SnakeController {
     _sync();
   }
 
+  /// The user backed out (e.g. closed the Google window): stop loading
+  /// without the angry reaction, since nothing went wrong.
+  void cancelLogin() {
+    _isLoading = false;
+    _pendingTrigger = null;
+    _sync();
+  }
+
   void fail({bool disconnected = false}) {
     _isLoading = false;
     _isSuccess = false;
