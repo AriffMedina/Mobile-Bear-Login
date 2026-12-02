@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:login_rive_animation/models/reptile.dart';
 import 'package:login_rive_animation/screens/login_screen.dart';
 import 'package:login_rive_animation/screens/reptile_form_screen.dart';
+import 'package:login_rive_animation/screens/settings_screen.dart';
 import 'package:login_rive_animation/services/herpetario_api.dart';
 import 'package:login_rive_animation/theme/app_theme.dart';
 import 'package:login_rive_animation/widgets/reptile_catalog.dart';
@@ -82,6 +83,14 @@ class _ReptilesScreenState extends State<ReptilesScreen> {
             tooltip: 'Actualizar catálogo',
             onPressed: _reload,
             icon: const Icon(Icons.refresh_rounded),
+          ),
+          IconButton(
+            tooltip: 'Settings',
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const SettingsScreen()),
+            ),
+            icon: const Icon(Icons.account_circle_rounded),
           ),
           IconButton(
             tooltip: 'Cerrar sesión',
