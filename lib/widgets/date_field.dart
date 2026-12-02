@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Read-only field that opens a date picker on tap; shows "Sin registrar" when empty.
+/// Read-only field that opens a date picker on tap; shows "Not recorded" when empty.
 class DateField extends StatelessWidget {
   const DateField({super.key, required this.label, required this.value, required this.onTap});
 
@@ -19,7 +19,7 @@ class DateField extends StatelessWidget {
           labelText: label,
           suffixIcon: const Icon(Icons.calendar_today_rounded),
         ),
-        child: Text(date == null ? 'Sin registrar' : '${date.day}/${date.month}/${date.year}'),
+        child: Text(date == null ? 'Not recorded' : '${date.day}/${date.month}/${date.year}'),
       ),
     );
   }

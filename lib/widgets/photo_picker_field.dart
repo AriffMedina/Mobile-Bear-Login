@@ -52,7 +52,7 @@ class _PhotoPickerFieldState extends State<PhotoPickerField> {
     } catch (e) {
       debugPrint('Photo upload failed: $e');
       messenger.showSnackBar(const SnackBar(
-        content: Text('No se pudo subir la foto. Usa JPG, PNG o WebP de hasta 5 MB.'),
+        content: Text('Could not upload the photo. Use a JPG, PNG or WebP up to 5 MB.'),
       ));
     } finally {
       if (mounted) _setUploading(false);
@@ -71,7 +71,7 @@ class _PhotoPickerFieldState extends State<PhotoPickerField> {
           children: [
             Icon(Icons.add_a_photo_rounded, size: 34, color: AppColors.moss),
             SizedBox(height: 8),
-            Text('Agrega una foto', style: TextStyle(color: AppColors.moss, fontWeight: FontWeight.w600)),
+            Text('Add a photo', style: TextStyle(color: AppColors.moss, fontWeight: FontWeight.w600)),
           ],
         ),
       ),
@@ -101,11 +101,11 @@ class _PhotoPickerFieldState extends State<PhotoPickerField> {
                     FilledButton.tonalIcon(
                       onPressed: _uploading ? null : _pick,
                       icon: const Icon(Icons.photo_library_rounded),
-                      label: const Text('Cambiar'),
+                      label: const Text('Change'),
                     ),
                     const SizedBox(width: 8),
                     IconButton.filledTonal(
-                      tooltip: 'Quitar foto',
+                      tooltip: 'Remove photo',
                       onPressed: _uploading ? null : () => widget.onChanged(null),
                       icon: const Icon(Icons.delete_outline_rounded),
                     ),

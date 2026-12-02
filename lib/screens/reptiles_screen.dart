@@ -68,7 +68,7 @@ class _ReptilesScreenState extends State<ReptilesScreen> {
             SizedBox(width: 9),
             Flexible(
               child: Text(
-                'Herpetario',
+                'Herpetarium',
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   fontSize: 22,
@@ -81,7 +81,7 @@ class _ReptilesScreenState extends State<ReptilesScreen> {
         ),
         actions: [
           IconButton(
-            tooltip: 'Actualizar catálogo',
+            tooltip: 'Refresh catalog',
             onPressed: _reload,
             icon: const Icon(Icons.refresh_rounded),
           ),
@@ -102,7 +102,7 @@ class _ReptilesScreenState extends State<ReptilesScreen> {
             icon: const Icon(Icons.account_circle_rounded),
           ),
           IconButton(
-            tooltip: 'Cerrar sesión',
+            tooltip: 'Sign out',
             onPressed: _logout,
             icon: const Icon(Icons.logout_rounded),
           ),
@@ -112,7 +112,7 @@ class _ReptilesScreenState extends State<ReptilesScreen> {
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _addReptile,
         icon: const Icon(Icons.add_rounded),
-        label: const Text('Agregar'),
+        label: const Text('Add'),
       ),
       body: FutureBuilder<List<Reptile>>(
         future: _reptiles,
@@ -120,16 +120,16 @@ class _ReptilesScreenState extends State<ReptilesScreen> {
           if (snapshot.hasError) {
             return StatusView(
               animation: ReptileAnimations.error,
-              title: 'Servidor no disponible',
-              message: 'Revisa tu conexión para volver a cargar el catálogo.',
-              actionLabel: 'Reintentar',
+              title: 'Server unavailable',
+              message: 'Check your connection to reload the catalog.',
+              actionLabel: 'Retry',
               onAction: _reload,
             );
           }
           if (!snapshot.hasData) {
             return const StatusView(
               animation: ReptileAnimations.loading,
-              title: 'Cargando el catálogo…',
+              title: 'Loading the catalog…',
             );
           }
           return ReptileCatalog(

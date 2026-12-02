@@ -58,7 +58,7 @@ void main() {
     await tester.tap(find.widgetWithText(FilledButton, 'Login'));
     await tester.pump();
     expect(snake.hasError, isTrue);
-    expect(find.text('Ingresa tu correo y contraseña.'), findsOneWidget);
+    expect(find.text('Enter your email and password.'), findsOneWidget);
     await tester.tap(email);
     await tester.pump();
     expect(snake.hasError, isTrue);

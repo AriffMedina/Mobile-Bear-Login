@@ -86,7 +86,7 @@ class _SnakeCharacterState extends State<SnakeCharacter> {
                   if (snapshot.hasError) {
                     debugPrint('Snake asset: ${snapshot.error}');
                     return const Icon(Icons.pets_outlined,
-                        color: AppColors.muted, semanticLabel: 'Personaje no disponible');
+                        color: AppColors.muted, semanticLabel: 'Character unavailable');
                   }
                   final artboard = snapshot.data;
                   if (artboard == null) return const SizedBox.shrink();
@@ -103,7 +103,7 @@ class _SnakeCharacterState extends State<SnakeCharacter> {
   Widget _portrait(Artboard artboard, bool reducedMotion) {
     final active = _hovered || _tapped;
     return Semantics(
-      label: 'Pitón bola',
+      label: 'Ball python',
       image: true,
       child: TextFieldTapRegion(
         child: MouseRegion(

@@ -43,8 +43,8 @@ void main() {
   });
 
   test('signUpErrorMessage maps known Firebase codes and falls back', () {
-    expect(signUpErrorMessage('email-already-in-use'), 'Ese correo ya tiene una cuenta.');
-    expect(signUpErrorMessage('weak-password'), 'La contraseña es demasiado débil.');
-    expect(signUpErrorMessage('something-new'), 'No se pudo crear la cuenta. Inténtalo de nuevo.');
+    expect(signUpErrorMessage('email-already-in-use'), 'That email already has an account.');
+    expect(signUpErrorMessage('weak-password'), 'The password is too weak.');
+    expect(signUpErrorMessage('something-new'), 'Could not create the account. Try again.');
   });
 }

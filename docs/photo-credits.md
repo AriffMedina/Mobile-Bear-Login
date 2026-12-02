@@ -1,9 +1,9 @@
-# Créditos de las fotografías
+# Photo credits
 
-Fotos de los ejemplares de ejemplo, tomadas de Wikimedia Commons con licencia libre.
-Se redimensionaron a 1200 px y se alojan en Supabase Storage (`reptiles/seed/`).
+Photos of the sample reptiles, taken from Wikimedia Commons under free licenses.
+They were resized to 1200 px and are hosted on Supabase Storage (`reptiles/seed/`).
 
-| Ejemplar | Archivo original | Autor | Licencia |
+| Reptile | Original file | Author | License |
 |---|---|---|---|
 | Mango | [Afghan Leopard Gecko.jpg](https://commons.wikimedia.org/wiki/File:Afghan_Leopard_Gecko.jpg) | Brandon Downey | CC BY-SA 2.0 |
 | Tofu | [G. noční.jpg](https://commons.wikimedia.org/wiki/File:G._no%C4%8Dn%C3%AD.jpg) | Det at Czech Wikipedia | Public domain |

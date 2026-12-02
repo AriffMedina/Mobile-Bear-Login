@@ -15,11 +15,11 @@ class PasswordRule {
 }
 
 final passwordRules = <PasswordRule>[
-  PasswordRule('Mínimo 8 caracteres', (p) => p.length >= 8),
-  PasswordRule('Una mayúscula', (p) => p.contains(RegExp('[A-Z]'))),
-  PasswordRule('Una minúscula', (p) => p.contains(RegExp('[a-z]'))),
-  PasswordRule('Un número', (p) => p.contains(RegExp(r'\d'))),
-  PasswordRule('Un símbolo', (p) => p.contains(RegExp(r'[^A-Za-z0-9]'))),
+  PasswordRule('At least 8 characters', (p) => p.length >= 8),
+  PasswordRule('An uppercase letter', (p) => p.contains(RegExp('[A-Z]'))),
+  PasswordRule('A lowercase letter', (p) => p.contains(RegExp('[a-z]'))),
+  PasswordRule('A number', (p) => p.contains(RegExp(r'\d'))),
+  PasswordRule('A symbol', (p) => p.contains(RegExp(r'[^A-Za-z0-9]'))),
 ];
 
 bool isStrongPassword(String password) =>
@@ -27,9 +27,9 @@ bool isStrongPassword(String password) =>
 
 /// Specific messages are allowed at sign-up, where the user owns the email.
 String signUpErrorMessage(String firebaseCode) => switch (firebaseCode) {
-      'email-already-in-use' => 'Ese correo ya tiene una cuenta.',
-      'weak-password' => 'La contraseña es demasiado débil.',
-      'invalid-email' => 'El correo no es válido.',
-      'network-request-failed' => 'Sin conexión. Revisa tu internet.',
-      _ => 'No se pudo crear la cuenta. Inténtalo de nuevo.',
+      'email-already-in-use' => 'That email already has an account.',
+      'weak-password' => 'The password is too weak.',
+      'invalid-email' => 'The email is not valid.',
+      'network-request-failed' => 'No connection. Check your internet.',
+      _ => 'Could not create the account. Try again.',
     };

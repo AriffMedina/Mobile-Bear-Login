@@ -10,14 +10,14 @@ import 'package:login_rive_animation/widgets/reptile_actions.dart';
 
 const speciesJson = {
   'speciesId': 2,
-  'commonName': 'Pitón bola',
+  'commonName': 'Ball python',
   'scientificName': 'Python regius',
   'feedingIntervalDays': 10,
   'minTemperature': 24,
   'maxTemperature': 32,
   'minHumidity': 50,
   'maxHumidity': 60,
-  'diet': 'Carnívoro',
+  'diet': 'Carnivore',
 };
 
 Reptile kaa() => Reptile.fromJson({
@@ -29,7 +29,7 @@ Reptile kaa() => Reptile.fromJson({
     });
 
 void main() {
-  testWidgets('Editar opens the form with the reptile loaded', (tester) async {
+  testWidgets('Edit opens the form with the reptile loaded', (tester) async {
     final client = MockClient((_) async =>
         http.Response.bytes(utf8.encode(jsonEncode([speciesJson])), 200));
     await http.runWithClient(() async {
@@ -53,11 +53,11 @@ void main() {
       await tester.tap(find.text('open'));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Editar'));
+      await tester.tap(find.text('Edit'));
       await tester.pumpAndSettle();
 
       expect(find.byType(ReptileFormScreen), findsOneWidget);
-      expect(find.text('Editar a Kaa'), findsOneWidget);
+      expect(find.text('Edit Kaa'), findsOneWidget);
       expect(find.widgetWithText(TextFormField, 'Kaa'), findsOneWidget);
     }, () => client);
   });

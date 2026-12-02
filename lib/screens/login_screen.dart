@@ -19,10 +19,10 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  // OWASP: un solo mensaje para cualquier fallo de login. Decir qué campo
-  // falló revelaría si el correo existe (enumeración de cuentas).
+  // OWASP: one message for any login failure. Saying which field failed
+  // would reveal whether the email exists (account enumeration).
   static const _invalidCredentials =
-      'Credenciales inválidas. Verifica tu correo y contraseña.';
+      'Invalid credentials. Check your email and password.';
 
   final _snake = SnakeController();
   final _emailCtrl = TextEditingController();
@@ -53,7 +53,7 @@ class _LoginScreenState extends State<LoginScreen> {
     if (mounted) _snake.networkChanged(!results.contains(ConnectivityResult.none));
   }
 
-  // La serpiente se tapa los ojos con la contraseña oculta y se asoma si se muestra.
+  // The snake covers its eyes while the password is hidden and peeks when it is shown.
   void _syncFields() => _snake.fieldsChanged(
         focusedEmail: _emailFocus.hasFocus ? _emailCtrl.text : '',
         passwordFocused: _passwordFocus.hasFocus,
@@ -77,10 +77,10 @@ class _LoginScreenState extends State<LoginScreen> {
     final pass = _passCtrl.text;
     FocusScope.of(context).unfocus();
 
-    // Solo se valida que no estén vacíos; las reglas viven en el registro.
+    // Only check that they are not empty; the password rules live in sign-up.
     if (email.isEmpty || pass.isEmpty) {
       _snake.fail();
-      _showMessage('Ingresa tu correo y contraseña.');
+      _showMessage('Enter your email and password.');
       return;
     }
 
@@ -93,19 +93,19 @@ class _LoginScreenState extends State<LoginScreen> {
     } on FirebaseAuthException catch (e) {
       debugPrint('FirebaseAuth error: ${e.code}');
       if (!mounted) return;
-      // Sin red no es un problema de credenciales, y no revela nada de la cuenta.
+      // No network is not a credentials problem, and reveals nothing about the account.
       final offline = e.code == 'network-request-failed';
       _snake.fail(disconnected: offline);
       setState(() => _isLoading = false);
       _showMessage(offline
-          ? 'Sin conexión. Revisa tu internet e inténtalo de nuevo.'
+          ? 'No connection. Check your internet and try again.'
           : _invalidCredentials);
     }
   }
 
   Future<void> _celebrateAndEnter() async {
     _snake.succeed();
-    // Deja que la animación de éxito se vea antes de salir de la pantalla.
+    // Let the success animation play before leaving the screen.
     await Future.delayed(const Duration(milliseconds: 1500));
     if (!mounted) return;
     Navigator.pushReplacement(
@@ -146,8 +146,8 @@ class _LoginScreenState extends State<LoginScreen> {
       final offline = e.code == 'network-request-failed';
       _snake.fail(disconnected: offline);
       _showMessage(offline
-          ? 'Sin conexión. Revisa tu internet e inténtalo de nuevo.'
-          : 'No se pudo iniciar sesión con Google. Inténtalo de nuevo.');
+          ? 'No connection. Check your internet and try again.'
+          : 'Could not sign in with Google. Try again.');
     }
   }
 
@@ -168,7 +168,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 passwordFocus: _passwordFocus,
                 obscure: _obscure,
                 enabled: !_isLoading,
-                // Al volver a escribir, la serpiente deja de estar enojada.
+                // Typing again calms the snake down.
                 onEdited: () {
                   _snake.clearError();
                   _syncFields();
@@ -183,7 +183,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     initialEmail: _emailCtrl.text.trim(),
                   ),
                   child: const Text(
-                    '¿Olvidaste tu contraseña?',
+                    'Forgot your password?',
                     style: TextStyle(decoration: TextDecoration.underline),
                   ),
                 ),
@@ -203,21 +203,21 @@ class _LoginScreenState extends State<LoginScreen> {
                 onPressed: _isLoading ? null : _onGoogle,
                 style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(50)),
                 icon: const Icon(Icons.g_mobiledata_rounded, size: 30),
-                label: const Text('Continuar con Google'),
+                label: const Text('Continue with Google'),
               ),
               const SizedBox(height: 20),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Text('¿No tienes una cuenta?'),
-                  // push (no replacement) para poder regresar al login.
+                  const Text("Don't have an account?"),
+                  // push (not replacement) so the user can come back to login.
                   TextButton(
                     onPressed: () => Navigator.push(
                       context,
                       MaterialPageRoute(builder: (_) => const SignUpScreen()),
                     ),
                     child: const Text(
-                      'Register',
+                      'Sign up',
                       style: TextStyle(fontWeight: FontWeight.bold, decoration: TextDecoration.underline),
                     ),
                   ),

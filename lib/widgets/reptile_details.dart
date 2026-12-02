@@ -15,16 +15,16 @@ Future<void> showReptileDetails(
   final weight = reptile.weightGrams;
   final days = reptile.daysUntilFeeding(today);
   final details = {
-    'Próxima comida': days <= 0
-        ? 'Por alimentar'
-        : 'En $days ${days == 1 ? 'día' : 'días'}',
-    'Edad': ?age,
-    if (weight != null) 'Peso': '${weight.round()} g',
-    'Temperatura':
+    'Next meal': days <= 0
+        ? 'Due to eat'
+        : 'In $days ${days == 1 ? 'day' : 'days'}',
+    'Age': ?age,
+    if (weight != null) 'Weight': '${weight.round()} g',
+    'Temperature':
         '${species.minTemperature.round()}–${species.maxTemperature.round()} °C',
-    'Humedad': '${species.minHumidity}–${species.maxHumidity} %',
-    if (species.diet.trim().isNotEmpty) 'Dieta': species.diet,
-    if (reptile.notes?.trim().isNotEmpty ?? false) 'Notas': reptile.notes!,
+    'Humidity': '${species.minHumidity}–${species.maxHumidity} %',
+    if (species.diet.trim().isNotEmpty) 'Diet': species.diet,
+    if (reptile.notes?.trim().isNotEmpty ?? false) 'Notes': reptile.notes!,
   };
   return showModalBottomSheet<void>(
     context: context,
@@ -64,7 +64,7 @@ Future<void> showReptileDetails(
                     ),
                   ),
                   IconButton(
-                    tooltip: 'Cerrar ficha',
+                    tooltip: 'Close',
                     onPressed: () => Navigator.pop(context),
                     icon: const Icon(Icons.close_rounded),
                   ),

@@ -25,7 +25,7 @@ class _ForgotPasswordDialogState extends State<_ForgotPasswordDialog> {
   Future<void> _send() async {
     final email = _emailCtrl.text.trim();
     if (email.isEmpty) {
-      setState(() => _error = 'Ingresa tu correo.');
+      setState(() => _error = 'Enter your email.');
       return;
     }
 
@@ -42,8 +42,8 @@ class _ForgotPasswordDialogState extends State<_ForgotPasswordDialog> {
       // Only input/network problems are surfaced. Anything about the account
       // itself falls through to the neutral message so it can't be enumerated.
       final message = switch (e.code) {
-        'invalid-email' => 'El correo no es válido.',
-        'network-request-failed' => 'Sin conexión. Revisa tu internet.',
+        'invalid-email' => 'The email is not valid.',
+        'network-request-failed' => 'No connection. Check your internet.',
         _ => null,
       };
       if (message != null) {
@@ -57,19 +57,19 @@ class _ForgotPasswordDialogState extends State<_ForgotPasswordDialog> {
     }
     navigator.pop();
     messenger.showSnackBar(const SnackBar(
-      content: Text('Si el correo está registrado, te enviamos un enlace para restablecer tu contraseña.'),
+      content: Text('If the email is registered, we sent you a link to reset your password.'),
     ));
   }
 
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('Recuperar contraseña'),
+      title: const Text('Reset password'),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('Te enviaremos un enlace para crear una nueva contraseña.'),
+          const Text("We'll send you a link to create a new password."),
           const SizedBox(height: 16),
           TextField(
             controller: _emailCtrl,
@@ -77,7 +77,7 @@ class _ForgotPasswordDialogState extends State<_ForgotPasswordDialog> {
             keyboardType: TextInputType.emailAddress,
             onSubmitted: (_) => _sending ? null : _send(),
             decoration: InputDecoration(
-              hintText: 'Correo',
+              hintText: 'Email',
               prefixIcon: const Icon(Icons.alternate_email_rounded),
               errorText: _error,
             ),
@@ -87,7 +87,7 @@ class _ForgotPasswordDialogState extends State<_ForgotPasswordDialog> {
       actions: [
         TextButton(
           onPressed: _sending ? null : () => Navigator.pop(context),
-          child: const Text('Cancelar'),
+          child: const Text('Cancel'),
         ),
         FilledButton(
           onPressed: _sending ? null : _send,
@@ -97,7 +97,7 @@ class _ForgotPasswordDialogState extends State<_ForgotPasswordDialog> {
                   dimension: 18,
                   child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
                 )
-              : const Text('Enviar'),
+              : const Text('Send'),
         ),
       ],
     );

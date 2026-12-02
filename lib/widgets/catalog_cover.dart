@@ -51,7 +51,7 @@ class CatalogCover extends StatelessWidget {
                     Semantics(
                       header: true,
                       child: Text(
-                        'Mi colección',
+                        'My collection',
                         style: TextStyle(
                           fontFamily: 'Georgia',
                           fontFamilyFallback: const ['serif'],
@@ -64,7 +64,7 @@ class CatalogCover extends StatelessWidget {
                     ),
                     const SizedBox(height: 14),
                     Text(
-                      '$total ${total == 1 ? 'ejemplar' : 'ejemplares'}   ·   $species ${species == 1 ? 'especie' : 'especies'}',
+                      '$total ${total == 1 ? 'reptile' : 'reptiles'}   ·   $species ${species == 1 ? 'species' : 'species'}',
                       style: const TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w500,

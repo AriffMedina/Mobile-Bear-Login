@@ -105,7 +105,7 @@ class _ReptileCatalogState extends State<ReptileCatalog> {
                           Semantics(
                             header: true,
                             child: const Text(
-                              'Ejemplares',
+                              'Reptiles',
                               style: TextStyle(
                                 fontSize: 24,
                                 fontWeight: FontWeight.w700,
@@ -116,7 +116,7 @@ class _ReptileCatalogState extends State<ReptileCatalog> {
                           Semantics(
                             liveRegion: true,
                             child: Text(
-                              '${visible.length} de ${all.length}',
+                              '${visible.length} of ${all.length}',
                               style: const TextStyle(color: AppColors.muted),
                             ),
                           ),
@@ -145,15 +145,15 @@ class _ReptileCatalogState extends State<ReptileCatalog> {
                         const SizedBox(height: 10),
                         Text(
                           all.isEmpty
-                              ? 'Tu colección aún está vacía'
-                              : 'No se encontraron ejemplares',
+                              ? 'Your collection is empty'
+                              : 'No reptiles found',
                           textAlign: TextAlign.center,
                           style: Theme.of(context).textTheme.titleMedium,
                         ),
                         if (all.isNotEmpty)
                           TextButton(
                             onPressed: _reset,
-                            child: const Text('Limpiar filtros'),
+                            child: const Text('Clear filters'),
                           ),
                       ],
                     ),

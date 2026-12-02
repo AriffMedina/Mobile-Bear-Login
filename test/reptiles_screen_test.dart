@@ -13,14 +13,14 @@ Map<String, dynamic> tofuJson(String lastFeeding) => {
       'lastFeeding': lastFeeding,
       'species': {
         'speciesId': 1,
-        'commonName': 'Gecko leopardo',
+        'commonName': 'Leopard gecko',
         'scientificName': 'Eublepharis macularius',
         'feedingIntervalDays': 2,
         'minTemperature': 24,
         'maxTemperature': 32,
         'minHumidity': 30,
         'maxHumidity': 40,
-        'diet': 'Insectívoro',
+        'diet': 'Insectivore',
       },
     };
 
@@ -41,16 +41,16 @@ void main() {
     await http.runWithClient(() async {
       await tester.pumpWidget(const MaterialApp(home: ReptilesScreen()));
       await tester.pump(const Duration(seconds: 1));
-      expect(find.textContaining('Come en'), findsNothing);
+      expect(find.textContaining('Eats in'), findsNothing);
 
-      await tester.tap(find.byTooltip('Actualizar catálogo'));
+      await tester.tap(find.byTooltip('Refresh catalog'));
       await tester.pump(const Duration(seconds: 1));
       // One more frame: the response lands after the frame that started the request.
       await tester.pump();
 
       expect(calls, 2);
       // Fed today with a 2-day interval: the card now counts down instead of asking for food.
-      expect(find.text('Come en 2 días'), findsOneWidget);
+      expect(find.text('Eats in 2 days'), findsOneWidget);
     }, () => client);
   });
 }

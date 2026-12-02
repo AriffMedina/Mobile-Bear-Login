@@ -37,7 +37,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
       // Firebase signs the new user in; sign out so they log in from the login screen.
       await FirebaseAuth.instance.signOut();
       messenger.showSnackBar(
-        const SnackBar(content: Text('Cuenta creada. Ya puedes iniciar sesión.')),
+        const SnackBar(content: Text('Account created. You can sign in now.')),
       );
       if (mounted) Navigator.pop(context);
     } on FirebaseAuthException catch (e) {
@@ -53,10 +53,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
     final text = Theme.of(context).textTheme;
     final pass = _passCtrl.text;
     final emailError = _submitted && !isInstitutionalEmail(_emailCtrl.text)
-        ? 'Usa tu correo @$institutionalDomain'
+        ? 'Use your @$institutionalDomain email'
         : null;
     final confirmError = _submitted && _confirmCtrl.text != pass
-        ? 'Las contraseñas no coinciden'
+        ? "Passwords don't match"
         : null;
 
     return Scaffold(
@@ -68,10 +68,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Center(child: Lottie.asset(ReptileAnimations.hero, height: 120)),
-              Text('Únete al herpetario',
+              Text('Join the herpetarium',
                   style: text.headlineSmall?.copyWith(fontWeight: FontWeight.w700)),
               const SizedBox(height: 4),
-              Text('Crea tu cuenta con tu correo institucional.',
+              Text('Create your account with your school email.',
                   style: text.bodyMedium?.copyWith(color: AppColors.muted)),
               const SizedBox(height: 24),
               TextField(
@@ -79,7 +79,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 keyboardType: TextInputType.emailAddress,
                 onChanged: (_) => setState(() {}),
                 decoration: InputDecoration(
-                  hintText: 'tu.nombre@$institutionalDomain',
+                  hintText: 'your.name@$institutionalDomain',
                   prefixIcon: const Icon(Icons.alternate_email_rounded),
                   errorText: emailError,
                 ),
@@ -90,7 +90,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 obscureText: _obscure,
                 onChanged: (_) => setState(() {}),
                 decoration: InputDecoration(
-                  hintText: 'Contraseña',
+                  hintText: 'Password',
                   prefixIcon: const Icon(Icons.lock_outline_rounded),
                   suffixIcon: IconButton(
                     onPressed: () => setState(() => _obscure = !_obscure),
@@ -104,7 +104,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 obscureText: _obscure,
                 onChanged: (_) => setState(() {}),
                 decoration: InputDecoration(
-                  hintText: 'Confirmar contraseña',
+                  hintText: 'Confirm password',
                   prefixIcon: const Icon(Icons.lock_reset_rounded),
                   errorText: confirmError,
                 ),
@@ -118,7 +118,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         dimension: 22,
                         child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.white),
                       )
-                    : const Text('Crear cuenta'),
+                    : const Text('Create account'),
               ),
             ],
           ),

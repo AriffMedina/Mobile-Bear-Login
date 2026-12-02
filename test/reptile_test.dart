@@ -3,14 +3,14 @@ import 'package:login_rive_animation/models/reptile.dart';
 
 Map<String, dynamic> speciesJson({int feedingIntervalDays = 2}) => {
       'speciesId': 2,
-      'commonName': 'Pitón bola',
+      'commonName': 'Ball python',
       'scientificName': 'Python regius',
       'feedingIntervalDays': feedingIntervalDays,
       'minTemperature': 24.0,
       'maxTemperature': 32,
       'minHumidity': 50,
       'maxHumidity': 60,
-      'diet': 'Carnívoro',
+      'diet': 'Carnivore',
     };
 
 Reptile reptile({
@@ -38,7 +38,7 @@ void main() {
   group('Reptile.fromJson', () {
     test('parses nested species, accents and numeric types', () {
       final r = reptile();
-      expect(r.species.commonName, 'Pitón bola');
+      expect(r.species.commonName, 'Ball python');
       expect(r.species.maxTemperature, 32.0);
       expect(r.weightGrams, 1450.0);
       expect(r.birthDate, DateTime(2024, 3, 15));
@@ -70,17 +70,17 @@ void main() {
 
   group('ageLabel', () {
     test('uses months under a year', () {
-      expect(reptile(birthDate: '2026-03-23').ageLabel(today), '8 meses');
-      expect(reptile(birthDate: '2026-10-23').ageLabel(today), '1 mes');
+      expect(reptile(birthDate: '2026-03-23').ageLabel(today), '8 months');
+      expect(reptile(birthDate: '2026-10-23').ageLabel(today), '1 month');
     });
 
     test('does not count a month that has not completed', () {
-      expect(reptile(birthDate: '2026-03-24').ageLabel(today), '7 meses');
+      expect(reptile(birthDate: '2026-03-24').ageLabel(today), '7 months');
     });
 
     test('uses years from twelve months on', () {
-      expect(reptile(birthDate: '2025-11-23').ageLabel(today), '1 año');
-      expect(reptile(birthDate: '2024-03-15').ageLabel(today), '2 años');
+      expect(reptile(birthDate: '2025-11-23').ageLabel(today), '1 year');
+      expect(reptile(birthDate: '2024-03-15').ageLabel(today), '2 years');
     });
 
     test('is null without a birth date', () {

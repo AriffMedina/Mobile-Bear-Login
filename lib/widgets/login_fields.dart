@@ -29,7 +29,7 @@ class LoginFields extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Column(
     children: [
-      //4.8 Vincular el controller del email.
+      // Bind the email controller.
       TextField(
         controller: emailController,
         focusNode: emailFocus,
@@ -44,7 +44,7 @@ class LoginFields extends StatelessWidget {
       ),
       const SizedBox(height: 10),
       TextField(
-        //4.9 Vincular el controller y el foco de la contraseña.
+        // Bind the password controller and focus.
         controller: passwordController,
         focusNode: passwordFocus,
         enabled: enabled,
@@ -56,7 +56,7 @@ class LoginFields extends StatelessWidget {
           prefixIcon: const Icon(Icons.lock),
           suffixIcon: IconButton(
             onPressed: enabled ? onVisibilityToggle : null,
-            tooltip: obscure ? 'Mostrar contraseña' : 'Ocultar contraseña',
+            tooltip: obscure ? 'Show password' : 'Hide password',
             icon: Icon(obscure ? Icons.visibility : Icons.visibility_off),
           ),
           border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),

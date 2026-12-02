@@ -32,7 +32,7 @@ class CatalogFilters extends StatelessWidget {
       onChanged: onSearch,
       textInputAction: TextInputAction.search,
       decoration: InputDecoration(
-        hintText: 'Buscar por nombre o especie',
+        hintText: 'Search by name or species',
         prefixIcon: const Icon(Icons.search_rounded),
         suffixIcon: Row(
           mainAxisSize: MainAxisSize.min,
@@ -45,7 +45,7 @@ class CatalogFilters extends StatelessWidget {
             ),
             if (controller.text.isNotEmpty)
               IconButton(
-                tooltip: 'Borrar búsqueda',
+                tooltip: 'Clear search',
                 icon: const Icon(Icons.close_rounded),
                 onPressed: () {
                   controller.clear();
@@ -75,7 +75,7 @@ class CatalogFilters extends StatelessWidget {
           itemBuilder: (_) => [
             PopupMenuItem(
               onTap: () => onSpecies(null),
-              child: const Text('Todas las especies'),
+              child: const Text('All species'),
             ),
             for (final item in species)
               PopupMenuItem(value: item, child: Text(item.commonName)),
@@ -96,7 +96,7 @@ class CatalogFilters extends StatelessWidget {
               children: [
                 Flexible(
                   child: Text(
-                    selected?.commonName ?? 'Especies',
+                    selected?.commonName ?? 'Species',
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
@@ -110,7 +110,7 @@ class CatalogFilters extends StatelessWidget {
           avatar: dueOnly
               ? null
               : const Icon(Icons.restaurant_rounded, size: 16),
-          label: Text('Por alimentar ($dueCount)'),
+          label: Text('Due to eat ($dueCount)'),
           selected: dueOnly,
           labelStyle: TextStyle(color: dueOnly ? Colors.white : AppColors.ink),
           onSelected: onDue,

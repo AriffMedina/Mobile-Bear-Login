@@ -62,13 +62,13 @@ class _ReptileFormScreenState extends State<ReptileFormScreen> {
       final saved = existing == null
           ? await HerpetarioApi.createReptile(payload)
           : await HerpetarioApi.updateReptile(existing.id, payload);
-      messenger.showSnackBar(SnackBar(content: Text('${saved.name} se guardó en el herpetario')));
+      messenger.showSnackBar(SnackBar(content: Text('${saved.name} was saved to the herpetarium')));
       navigator.pop(true);
     } catch (e) {
       debugPrint('Saving reptile failed: $e');
       if (!mounted) return;
       setState(() => _saving = false);
-      messenger.showSnackBar(const SnackBar(content: Text('No se pudo guardar. Revisa tu conexión.')));
+      messenger.showSnackBar(const SnackBar(content: Text('Could not save. Check your connection.')));
     }
   }
 
@@ -76,7 +76,7 @@ class _ReptileFormScreenState extends State<ReptileFormScreen> {
   Widget build(BuildContext context) {
     final editing = widget.reptile;
     return Scaffold(
-      appBar: AppBar(title: Text(editing == null ? 'Nuevo ejemplar' : 'Editar a ${editing.name}')),
+      appBar: AppBar(title: Text(editing == null ? 'New reptile' : 'Edit ${editing.name}')),
       body: FutureBuilder<List<Species>>(
         future: _species,
         builder: (context, snapshot) {
@@ -88,7 +88,7 @@ class _ReptileFormScreenState extends State<ReptileFormScreen> {
                   _species = HerpetarioApi.fetchSpecies();
                 }),
                 icon: const Icon(Icons.refresh_rounded),
-                label: const Text('No se cargaron las especies. Reintentar'),
+                label: const Text('Could not load the species. Retry'),
               ),
             );
           }
@@ -109,33 +109,33 @@ class _ReptileFormScreenState extends State<ReptileFormScreen> {
                 TextFormField(
                   controller: _name,
                   textCapitalization: TextCapitalization.words,
-                  decoration: const InputDecoration(labelText: 'Nombre'),
-                  validator: (v) => (v ?? '').trim().isEmpty ? 'Ponle un nombre' : null,
+                  decoration: const InputDecoration(labelText: 'Name'),
+                  validator: (v) => (v ?? '').trim().isEmpty ? 'Give it a name' : null,
                 ),
                 const SizedBox(height: 14),
                 DropdownButtonFormField<int>(
                   initialValue: _speciesId,
-                  decoration: const InputDecoration(labelText: 'Especie'),
+                  decoration: const InputDecoration(labelText: 'Species'),
                   items: [
                     for (final s in snapshot.requireData)
                       DropdownMenuItem(value: s.id, child: Text(s.commonName)),
                   ],
                   onChanged: (id) => setState(() => _speciesId = id),
-                  validator: (id) => id == null ? 'Elige la especie' : null,
+                  validator: (id) => id == null ? 'Choose a species' : null,
                 ),
                 const SizedBox(height: 14),
                 SegmentedButton<String>(
                   emptySelectionAllowed: true,
                   segments: const [
-                    ButtonSegment(value: 'F', label: Text('Hembra'), icon: Icon(Icons.female_rounded)),
-                    ButtonSegment(value: 'M', label: Text('Macho'), icon: Icon(Icons.male_rounded)),
+                    ButtonSegment(value: 'F', label: Text('Female'), icon: Icon(Icons.female_rounded)),
+                    ButtonSegment(value: 'M', label: Text('Male'), icon: Icon(Icons.male_rounded)),
                   ],
                   selected: {?_sex},
                   onSelectionChanged: (s) => setState(() => _sex = s.firstOrNull),
                 ),
                 const SizedBox(height: 14),
                 DateField(
-                  label: 'Fecha de nacimiento',
+                  label: 'Birth date',
                   value: _birthDate,
                   onTap: () => _pickDate(_birthDate, (d) => _birthDate = d),
                 ),
@@ -143,17 +143,17 @@ class _ReptileFormScreenState extends State<ReptileFormScreen> {
                 TextFormField(
                   controller: _weight,
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                  decoration: const InputDecoration(labelText: 'Peso (g)'),
+                  decoration: const InputDecoration(labelText: 'Weight (g)'),
                   validator: (v) {
                     final text = (v ?? '').trim().replaceAll(',', '.');
                     if (text.isEmpty) return null;
                     final grams = double.tryParse(text);
-                    return grams == null || grams <= 0 ? 'Escribe un peso mayor a 0' : null;
+                    return grams == null || grams <= 0 ? 'Enter a weight above 0' : null;
                   },
                 ),
                 const SizedBox(height: 14),
                 DateField(
-                  label: 'Última comida',
+                  label: 'Last meal',
                   value: _lastFeeding,
                   onTap: () => _pickDate(_lastFeeding, (d) => _lastFeeding = d),
                 ),
@@ -161,7 +161,7 @@ class _ReptileFormScreenState extends State<ReptileFormScreen> {
                 TextFormField(
                   controller: _notes,
                   maxLines: 3,
-                  decoration: const InputDecoration(labelText: 'Notas (opcional)'),
+                  decoration: const InputDecoration(labelText: 'Notes (optional)'),
                 ),
                 const SizedBox(height: 24),
                 FilledButton(
@@ -172,7 +172,7 @@ class _ReptileFormScreenState extends State<ReptileFormScreen> {
                           dimension: 22,
                           child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.white),
                         )
-                      : Text(editing == null ? 'Agregar al herpetario' : 'Guardar cambios'),
+                      : Text(editing == null ? 'Add to herpetarium' : 'Save changes'),
                 ),
               ],
             ),

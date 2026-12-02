@@ -20,10 +20,10 @@ class ReptileCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final due = reptile.daysUntilFeeding(today);
     final nextMeal = due <= 0
-        ? 'Por alimentar'
+        ? 'Due to eat'
         : due == 1
-        ? 'Come mañana'
-        : 'Come en $due días';
+        ? 'Eats tomorrow'
+        : 'Eats in $due days';
     final age = reptile.ageLabel(today);
     final weight = reptile.weightGrams;
     final traits = [
@@ -169,7 +169,7 @@ class ReptilePhoto extends StatelessWidget {
             Icon(Icons.hide_image_outlined, color: Color(0xFF657058), size: 24),
             SizedBox(height: 3),
             Text(
-              'Sin fotografía',
+              'No photo',
               style: TextStyle(fontSize: 12, color: Color(0xFF53614C)),
             ),
           ],
@@ -181,7 +181,7 @@ class ReptilePhoto extends StatelessWidget {
     return Image.network(
       url,
       fit: BoxFit.cover,
-      semanticLabel: 'Fotografía de ${reptile.name}',
+      semanticLabel: 'Photo of ${reptile.name}',
       errorBuilder: (_, _, _) => missing,
     );
   }

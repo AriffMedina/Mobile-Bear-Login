@@ -37,7 +37,7 @@ class _ReptileActionsState extends State<ReptileActions> {
       debugPrint('Reptile action failed: $e');
       if (mounted) setState(() => _busy = false);
       messenger.showSnackBar(
-        const SnackBar(content: Text('No se pudo completar. Revisa tu conexión.')),
+        const SnackBar(content: Text('Could not complete. Check your connection.')),
       );
     }
   }
@@ -57,20 +57,20 @@ class _ReptileActionsState extends State<ReptileActions> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('¿Eliminar a $name?'),
-        content: const Text('Se borrará su ficha del herpetario. Esta acción no se puede deshacer.'),
+        title: Text('Delete $name?'),
+        content: const Text('Their record will be removed from the herpetarium. This cannot be undone.'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancelar')),
+          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: Theme.of(context).colorScheme.error),
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Eliminar'),
+            child: const Text('Delete'),
           ),
         ],
       ),
     );
     if (confirmed != true) return;
-    await _run(() => HerpetarioApi.deleteReptile(widget.reptile.id), '$name se eliminó del herpetario');
+    await _run(() => HerpetarioApi.deleteReptile(widget.reptile.id), '$name was removed from the herpetarium');
   }
 
   @override
@@ -85,9 +85,9 @@ class _ReptileActionsState extends State<ReptileActions> {
           style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(50)),
           onPressed: _busy || fedToday
               ? null
-              : () => _run(() => HerpetarioApi.feedReptile(reptile.id), '${reptile.name} comió hoy 🦎'),
+              : () => _run(() => HerpetarioApi.feedReptile(reptile.id), '${reptile.name} was fed today 🦎'),
           icon: Icon(fedToday ? Icons.check_circle_rounded : Icons.restaurant_rounded),
-          label: Text(fedToday ? 'Ya comió hoy' : 'Alimentar hoy'),
+          label: Text(fedToday ? 'Fed today' : 'Feed today'),
         ),
         const SizedBox(height: 10),
         Row(
@@ -96,7 +96,7 @@ class _ReptileActionsState extends State<ReptileActions> {
               child: OutlinedButton.icon(
                 onPressed: _busy ? null : _edit,
                 icon: const Icon(Icons.edit_rounded),
-                label: const Text('Editar'),
+                label: const Text('Edit'),
               ),
             ),
             const SizedBox(width: 10),
@@ -105,7 +105,7 @@ class _ReptileActionsState extends State<ReptileActions> {
                 style: OutlinedButton.styleFrom(foregroundColor: danger, side: BorderSide(color: danger)),
                 onPressed: _busy ? null : _confirmDelete,
                 icon: const Icon(Icons.delete_outline_rounded),
-                label: const Text('Eliminar'),
+                label: const Text('Delete'),
               ),
             ),
           ],

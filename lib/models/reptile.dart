@@ -89,15 +89,15 @@ class Reptile {
     return last != null && last.year == day.year && last.month == day.month && last.day == day.day;
   }
 
-  /// Human age such as "8 meses" or "2 años"; null when birth date is unknown.
+  /// Human age such as "8 months" or "2 years"; null when birth date is unknown.
   String? ageLabel(DateTime today) {
     final birth = birthDate;
     if (birth == null) return null;
     var months = (today.year - birth.year) * 12 + today.month - birth.month;
     if (today.day < birth.day) months--;
-    if (months < 12) return months == 1 ? '1 mes' : '$months meses';
+    if (months < 12) return months == 1 ? '1 month' : '$months months';
     final years = months ~/ 12;
-    return years == 1 ? '1 año' : '$years años';
+    return years == 1 ? '1 year' : '$years years';
   }
 }
 

@@ -13,14 +13,14 @@ Species species(int id, String common, String scientific) => Species(
   maxTemperature: 30,
   minHumidity: 50,
   maxHumidity: 70,
-  diet: 'Carnívoro',
+  diet: 'Carnivore',
 );
 
 Future<void> showCatalog(WidgetTester tester, Size size) async {
   tester.view.devicePixelRatio = 1;
   tester.view.physicalSize = size;
   addTearDown(tester.view.reset);
-  final python = species(1, 'Pitón bola', 'Python regius');
+  final python = species(1, 'Ball python', 'Python regius');
   final gecko = species(2, 'Gecko', 'Eublepharis macularius');
   await tester.pumpWidget(
     MaterialApp(
@@ -59,27 +59,27 @@ void main() {
     await tester.enterText(search, ' nALa ');
     await tester.pump();
     expect(find.text('Nala'), findsOneWidget);
-    expect(find.text('1 de 3'), findsOneWidget);
+    expect(find.text('1 of 3'), findsOneWidget);
     await tester.enterText(search, ' REGIUS ');
     await tester.pump();
-    expect(find.text('2 de 3'), findsOneWidget);
+    expect(find.text('2 of 3'), findsOneWidget);
     await tester.tap(find.byTooltip('Filtrar por especie'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Pitón bola').last);
+    await tester.tap(find.text('Ball python').last);
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Borrar búsqueda'));
+    await tester.tap(find.byTooltip('Clear search'));
     await tester.pumpAndSettle();
-    expect(find.text('2 de 3'), findsOneWidget);
-    await tester.tap(find.text('Por alimentar (2)'));
+    expect(find.text('2 of 3'), findsOneWidget);
+    await tester.tap(find.text('Due to eat (2)'));
     await tester.pumpAndSettle();
-    expect(find.text('1 de 3'), findsOneWidget);
+    expect(find.text('1 of 3'), findsOneWidget);
     expect(find.text('Nala'), findsOneWidget);
     await tester.enterText(search, 'Coco');
     await tester.pump();
-    expect(find.text('No se encontraron ejemplares'), findsOneWidget);
-    await tester.tap(find.text('Limpiar filtros'));
+    expect(find.text('No reptiles found'), findsOneWidget);
+    await tester.tap(find.text('Clear filters'));
     await tester.pumpAndSettle();
-    expect(find.text('3 de 3'), findsOneWidget);
+    expect(find.text('3 of 3'), findsOneWidget);
     expect(find.text('Sol'), findsOneWidget);
     expect(find.text('Coco'), findsOneWidget);
   });
@@ -88,12 +88,15 @@ void main() {
     tester,
   ) async {
     await showCatalog(tester, const Size(320, 680));
-    await tester.ensureVisible(find.text('Nala'));
-    await tester.tap(find.text('Nala'));
+    // Tap the whole card: on a short viewport the name can sit below the fold.
+    final card = find.ancestor(of: find.text('Nala'), matching: find.byType(InkWell)).first;
+    await tester.ensureVisible(card);
     await tester.pumpAndSettle();
-    expect(find.text('Humedad'), findsOneWidget);
+    await tester.tap(card);
+    await tester.pumpAndSettle();
+    expect(find.text('Humidity'), findsOneWidget);
     expect(find.text('Recinto azul'), findsOneWidget);
-    await tester.tap(find.byTooltip('Cerrar ficha'));
+    await tester.tap(find.byTooltip('Close'));
     await tester.pumpAndSettle();
     expect(find.text('Recinto azul'), findsNothing);
     expect(find.text('Nala'), findsOneWidget);

@@ -100,7 +100,7 @@ void main() {
     await tester.tap(find.byType(TextField));
     await tester.pump();
     final original = backdrop(tester);
-    final portrait = find.bySemanticsLabel('Pitón bola');
+    final portrait = find.bySemanticsLabel('Ball python');
     await tester.tap(portrait);
     await tester.pump();
     expect(backdrop(tester), isNot(original));
